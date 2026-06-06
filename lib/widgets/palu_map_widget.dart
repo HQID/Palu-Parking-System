@@ -49,7 +49,7 @@ class _PaluMapWidgetState extends State<PaluMapWidget> {
                 color: Colors.green,
                 shape: BoxShape.circle,
                 boxShadow: [
-                  BoxShadow(color: Colors.black38, blurRadius: 4, offset: Offset(0, 2)),
+                  BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2)),
                 ],
               ),
               child: const Icon(Icons.local_parking_rounded, color: Colors.white, size: 24),
@@ -99,7 +99,7 @@ class _PaluMapWidgetState extends State<PaluMapWidget> {
                 color: markerColor,
                 shape: BoxShape.circle,
                 boxShadow: const [
-                  BoxShadow(color: Colors.black38, blurRadius: 4, offset: Offset(0, 2)),
+                  BoxShadow(color: Colors.black26, blurRadius: 4, offset: Offset(0, 2)),
                 ],
               ),
               child: Icon(iconData, color: Colors.white, size: 20),
@@ -116,26 +116,26 @@ class _PaluMapWidgetState extends State<PaluMapWidget> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1E293B),
+        backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text(spot.name, style: const TextStyle(color: Colors.white)),
+        title: Text(spot.name, style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Jalan: ${spot.streetName}', style: const TextStyle(color: Colors.white70)),
+            Text('Jalan: ${spot.streetName}', style: const TextStyle(color: Color(0xFF64748B))),
             const SizedBox(height: 8),
-            Text('Tarif Motor: Rp ${spot.tariffMotor.toInt()}', style: const TextStyle(color: Colors.white70)),
-            Text('Tarif Mobil: Rp ${spot.tariffMobil.toInt()}', style: const TextStyle(color: Colors.white70)),
+            Text('Tarif Motor: Rp ${spot.tariffMotor.toInt()}', style: const TextStyle(color: Color(0xFF64748B))),
+            Text('Tarif Mobil: Rp ${spot.tariffMobil.toInt()}', style: const TextStyle(color: Color(0xFF64748B))),
             const SizedBox(height: 8),
-            Text('Kapasitas: ${spot.occupiedSlots}/${spot.totalSlots} Terisi', style: const TextStyle(color: Colors.white70)),
-            Text('Jukir Tugas: ${spot.jukirName}', style: const TextStyle(color: Colors.white70)),
+            Text('Kapasitas: ${spot.occupiedSlots}/${spot.totalSlots} Terisi', style: const TextStyle(color: Color(0xFF64748B))),
+            Text('Jukir Tugas: ${spot.jukirName}', style: const TextStyle(color: Color(0xFF64748B))),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Tutup', style: TextStyle(color: Colors.tealAccent)),
+            child: const Text('Tutup', style: TextStyle(color: Color(0xFF5A4FCF), fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -146,24 +146,24 @@ class _PaluMapWidgetState extends State<PaluMapWidget> {
     showDialog(
       context: context,
       builder: (context) => AlertDialog(
-        backgroundColor: const Color(0xFF1E293B),
+        backgroundColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: Text('Laporan Pelanggaran', style: const TextStyle(color: Colors.white)),
+        title: const Text('Laporan Pelanggaran', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
         content: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Jalan: ${report.streetName}', style: const TextStyle(color: Colors.white70)),
+            Text('Jalan: ${report.streetName}', style: const TextStyle(color: Color(0xFF64748B))),
             const SizedBox(height: 8),
-            Text('Keterangan: ${report.description}', style: const TextStyle(color: Colors.white70)),
+            Text('Keterangan: ${report.description}', style: const TextStyle(color: Color(0xFF64748B))),
             const SizedBox(height: 8),
-            Text('Status: ${report.status}', style: TextStyle(color: report.status == 'Selesai' ? Colors.blue : (report.status == 'Diproses' ? Colors.orange : Colors.red), fontWeight: FontWeight.bold)),
+            Text('Status: ${report.status}', style: TextStyle(color: report.status == 'Selesai' ? Colors.blue.shade700 : (report.status == 'Diproses' ? Colors.orange.shade700 : Colors.red.shade700), fontWeight: FontWeight.bold)),
           ],
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context),
-            child: const Text('Tutup', style: TextStyle(color: Colors.tealAccent)),
+            child: const Text('Tutup', style: TextStyle(color: Color(0xFF5A4FCF), fontWeight: FontWeight.bold)),
           ),
         ],
       ),
@@ -177,7 +177,7 @@ class _PaluMapWidgetState extends State<PaluMapWidget> {
         // Legend bar
         Container(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-          color: const Color(0xFF131C2E),
+          color: Colors.white,
           child: Row(
             children: [
               _buildLegendItem(Colors.green, 'Parkir Resmi'),
@@ -232,7 +232,7 @@ class _PaluMapWidgetState extends State<PaluMapWidget> {
         Flexible(
           child: Text(
             text,
-            style: const TextStyle(color: Colors.white60, fontSize: 10),
+            style: const TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.w600),
             overflow: TextOverflow.ellipsis,
           ),
         ),

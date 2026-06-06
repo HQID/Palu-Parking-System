@@ -5,6 +5,16 @@ import '../models/transaction.dart';
 import '../models/jukir.dart';
 
 class AppState extends ChangeNotifier {
+  // Registered Warga accounts
+  final List<Map<String, String>> _registeredWarga = [
+    {
+      'name': 'Warga Palu Mandiri',
+      'email': 'warga@palusmartcity.go.id',
+      'password': 'password',
+    },
+  ];
+  List<Map<String, String>> get registeredWarga => _registeredWarga;
+
   // Preloaded Parking Spots
   final List<ParkingSpot> _spots = [
     ParkingSpot(
@@ -81,7 +91,8 @@ class AppState extends ChangeNotifier {
       name: 'Rahmad',
       nik: '7271012345670001',
       assignedSpotId: 'spot-1',
-      photoUrl: 'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=150',
+      photoUrl:
+          'https://images.unsplash.com/photo-1540569014015-19a7be504e3a?w=150',
       qrCodeData: 'QRIS-PALUPARK-JK1',
     ),
     ParkingAttendant(
@@ -89,7 +100,8 @@ class AppState extends ChangeNotifier {
       name: 'Andi',
       nik: '7271045678900002',
       assignedSpotId: 'spot-2',
-      photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
+      photoUrl:
+          'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150',
       qrCodeData: 'QRIS-PALUPARK-JK2',
     ),
     ParkingAttendant(
@@ -97,7 +109,8 @@ class AppState extends ChangeNotifier {
       name: 'Faisal',
       nik: '7271023456780003',
       assignedSpotId: 'spot-3',
-      photoUrl: 'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=150',
+      photoUrl:
+          'https://images.unsplash.com/photo-1628157582853-a796fa650a6a?w=150',
       qrCodeData: 'QRIS-PALUPARK-JK3',
     ),
     ParkingAttendant(
@@ -105,7 +118,8 @@ class AppState extends ChangeNotifier {
       name: 'Hendra',
       nik: '7271089012345604',
       assignedSpotId: 'spot-4',
-      photoUrl: 'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
+      photoUrl:
+          'https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=150',
       qrCodeData: 'QRIS-PALUPARK-JK4',
     ),
     ParkingAttendant(
@@ -113,7 +127,8 @@ class AppState extends ChangeNotifier {
       name: 'Rudi',
       nik: '7271056789012345',
       assignedSpotId: 'spot-5',
-      photoUrl: 'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150',
+      photoUrl:
+          'https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150',
       qrCodeData: 'QRIS-PALUPARK-JK5',
     ),
   ];
@@ -123,8 +138,10 @@ class AppState extends ChangeNotifier {
     ParkingReport(
       id: 'rep-1',
       reporterName: 'Warga Palu Lestari',
-      description: 'Ada 4 mobil parkir pararel menghalangi trotoar dan jalur sepeda, membahayakan pejalan kaki.',
-      photoUrl: 'https://images.unsplash.com/photo-1605281317010-fe5fed93f402?w=400',
+      description:
+          'Ada 4 mobil parkir pararel menghalangi trotoar dan jalur sepeda, membahayakan pejalan kaki.',
+      photoUrl:
+          'https://csws.fisip.unair.ac.id/wp-content/uploads/2026/04/Screenshot-2026-04-28-105942.jpg',
       latitude: -0.8872,
       longitude: 119.8572,
       streetName: 'Jl. Gajah Mada',
@@ -134,8 +151,10 @@ class AppState extends ChangeNotifier {
     ParkingReport(
       id: 'rep-2',
       reporterName: 'Aditya Pratama',
-      description: 'Juru parkir tidak menggunakan seragam resmi, tidak memberikan karcis resmi, dan memaksa tarif Rp 10.000 untuk mobil.',
-      photoUrl: 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=400',
+      description:
+          'Juru parkir tidak menggunakan seragam resmi, tidak memberikan karcis resmi, dan memaksa tarif Rp 10.000 untuk mobil.',
+      photoUrl:
+          'https://assets-a1.kompasiana.com/items/album/2024/12/11/parkir-liar-6759850ded64155ea70bf342.jpeg',
       latitude: -0.8925,
       longitude: 119.8635,
       streetName: 'Jl. Hasanuddin',
@@ -146,16 +165,20 @@ class AppState extends ChangeNotifier {
     ParkingReport(
       id: 'rep-3',
       reporterName: 'Siti Rahma',
-      description: 'Parkir liar motor menumpuk berlapis di tikungan jalan, menyebabkan kemacetan parah di jam pulang kantor.',
-      photoUrl: 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400',
+      description:
+          'Parkir liar motor menumpuk berlapis di tikungan jalan, menyebabkan kemacetan parah di jam pulang kantor.',
+      photoUrl:
+          'https://jurnalpost.com/wp-content/uploads/2024/04/Parkir-Liar.webp',
       latitude: -0.8918,
       longitude: 119.8755,
       streetName: 'Jl. Sam Ratulangi',
       timestamp: DateTime.now().subtract(const Duration(days: 1)),
       status: 'Selesai',
       assignedOfficer: 'Heri (Dishub)',
-      petugasEvidencePhoto: 'https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?w=400',
-      officerNotes: 'Tindakan penertiban gembok ban dan penilangan telah dilakukan oleh petugas Dishub Kota Palu bersama Satpol PP.',
+      petugasEvidencePhoto:
+          'https://sumedangkab.go.id/data/images/featured_image/uploads/berita_20231102011536.jpeg',
+      officerNotes:
+          'Tindakan penertiban gembok ban dan penilangan telah dilakukan oleh petugas Dishub Kota Palu bersama Satpol PP.',
     ),
   ];
 
@@ -287,32 +310,60 @@ class AppState extends ChangeNotifier {
   }
 
   int get totalTransactionsCount => _transactions.length;
-  int get activeReportsCount => _reports.where((r) => r.status != 'Selesai').length;
-  int get resolvedReportsCount => _reports.where((r) => r.status == 'Selesai').length;
+  int get activeReportsCount =>
+      _reports.where((r) => r.status != 'Selesai').length;
+  int get resolvedReportsCount =>
+      _reports.where((r) => r.status == 'Selesai').length;
 
   double getTodayPAD() {
     final today = DateTime.now();
     return _transactions
-        .where((tx) => tx.timestamp.year == today.year && tx.timestamp.month == today.month && tx.timestamp.day == today.day)
+        .where(
+          (tx) =>
+              tx.timestamp.year == today.year &&
+              tx.timestamp.month == today.month &&
+              tx.timestamp.day == today.day,
+        )
         .fold(0.0, (sum, tx) => sum + tx.amount);
   }
 
   double getJukirTodayEarnings(String jukirId) {
     final today = DateTime.now();
     return _transactions
-        .where((tx) => tx.jukirId == jukirId && tx.timestamp.year == today.year && tx.timestamp.month == today.month && tx.timestamp.day == today.day)
+        .where(
+          (tx) =>
+              tx.jukirId == jukirId &&
+              tx.timestamp.year == today.year &&
+              tx.timestamp.month == today.month &&
+              tx.timestamp.day == today.day,
+        )
         .fold(0.0, (sum, tx) => sum + tx.amount);
   }
 
   List<ParkingTransaction> getJukirTodayTransactions(String jukirId) {
     final today = DateTime.now();
     return _transactions
-        .where((tx) => tx.jukirId == jukirId && tx.timestamp.year == today.year && tx.timestamp.month == today.month && tx.timestamp.day == today.day)
+        .where(
+          (tx) =>
+              tx.jukirId == jukirId &&
+              tx.timestamp.year == today.year &&
+              tx.timestamp.month == today.month &&
+              tx.timestamp.day == today.day,
+        )
         .toList()
       ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
   }
 
   // Warga Actions
+  void registerWarga({
+    required String name,
+    required String email,
+    required String password,
+  }) {
+    _registeredWarga.add({'name': name, 'email': email, 'password': password});
+    notifyListeners();
+  }
+
   void addReport({
     required String reporterName,
     required String description,
@@ -336,6 +387,43 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Jukir Actions & Verification
+  void registerJukir({
+    required String name,
+    required String nik,
+    required String password,
+  }) {
+    final newJukir = ParkingAttendant(
+      id: 'jk-${_jukirs.length + 1}',
+      name: name,
+      nik: nik,
+      assignedSpotId: '', // Unassigned initially
+      photoUrl:
+          'https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150', // placeholder
+      qrCodeData: '', // No QR code initially
+      isVerified: false,
+      password: password,
+    );
+    _jukirs.add(newJukir);
+    notifyListeners();
+  }
+
+  void verifyJukir(String jukirId, String spotId) {
+    final jukirIndex = _jukirs.indexWhere((j) => j.id == jukirId);
+    if (jukirIndex != -1) {
+      final updatedJukir = _jukirs[jukirIndex].copyWith(
+        isVerified: true,
+        assignedSpotId: spotId,
+        qrCodeData: 'QRIS-PALUPARK-${_jukirs[jukirIndex].id.toUpperCase()}',
+      );
+      _jukirs[jukirIndex] = updatedJukir;
+
+      // Assign the jukir to the spot
+      assignJukirToSpot(jukirId, spotId);
+      notifyListeners();
+    }
+  }
+
   // Jukir / Simulator Actions
   void processPayment({
     required String spotId,
@@ -350,13 +438,17 @@ class AppState extends ChangeNotifier {
       final spot = _spots[spotIndex];
       // Increment occupied slot simulation (cap at total slots)
       if (spot.occupiedSlots < spot.totalSlots) {
-        _spots[spotIndex] = spot.copyWith(occupiedSlots: spot.occupiedSlots + 1);
+        _spots[spotIndex] = spot.copyWith(
+          occupiedSlots: spot.occupiedSlots + 1,
+        );
       }
     }
 
     // 2. Find the jukir name
     final jukir = _jukirs.firstWhere((jk) => jk.id == jukirId);
-    final spotName = spotIndex != -1 ? _spots[spotIndex].name : 'Lokasi Parkir Palu';
+    final spotName = spotIndex != -1
+        ? _spots[spotIndex].name
+        : 'Lokasi Parkir Palu';
 
     // 3. Add transaction
     final tx = ParkingTransaction(
@@ -414,7 +506,9 @@ class AppState extends ChangeNotifier {
     if (oldJukirId != null && oldJukirId.isNotEmpty && oldJukirId != jukirId) {
       final oldJukirIndex = _jukirs.indexWhere((j) => j.id == oldJukirId);
       if (oldJukirIndex != -1) {
-        _jukirs[oldJukirIndex] = _jukirs[oldJukirIndex].copyWith(assignedSpotId: '');
+        _jukirs[oldJukirIndex] = _jukirs[oldJukirIndex].copyWith(
+          assignedSpotId: '',
+        );
       }
     }
 
@@ -514,11 +608,15 @@ class AppState extends ChangeNotifier {
     for (int i = 6; i >= 0; i--) {
       final date = now.subtract(Duration(days: i));
       final dateKey = '${date.day}/${date.month}';
-      
-      final daySum = _transactions.where((tx) {
-        return tx.timestamp.year == date.year && tx.timestamp.month == date.month && tx.timestamp.day == date.day;
-      }).fold(0.0, (sum, tx) => sum + tx.amount);
-      
+
+      final daySum = _transactions
+          .where((tx) {
+            return tx.timestamp.year == date.year &&
+                tx.timestamp.month == date.month &&
+                tx.timestamp.day == date.day;
+          })
+          .fold(0.0, (sum, tx) => sum + tx.amount);
+
       data[dateKey] = daySum;
     }
     return data;

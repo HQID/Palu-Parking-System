@@ -23,6 +23,7 @@ class _PetugasViewState extends State<PetugasView> {
   @override
   Widget build(BuildContext context) {
     final appState = Provider.of<AppState>(context);
+    final theme = Theme.of(context);
     
     // Split reports into active (Menunggu / Diproses) and resolved (Selesai)
     final activeTickets = appState.reports.where((r) => r.status != 'Selesai').toList();
@@ -34,12 +35,12 @@ class _PetugasViewState extends State<PetugasView> {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1E293B),
-        foregroundColor: Colors.white,
+        backgroundColor: theme.appBarTheme.backgroundColor,
+        foregroundColor: theme.appBarTheme.foregroundColor,
         title: Text(_currentIndex == 0 ? 'Tiket Penertiban' : 'Riwayat Penindakan'),
-        elevation: 0,
+        elevation: 0.5,
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded, color: Colors.redAccent),
@@ -50,47 +51,47 @@ class _PetugasViewState extends State<PetugasView> {
         ],
       ),
       drawer: Drawer(
-        backgroundColor: const Color(0xFF0F172A),
+        backgroundColor: Colors.white,
         child: Column(
           children: [
             UserAccountsDrawerHeader(
               decoration: const BoxDecoration(
-                color: Color(0xFF1E293B),
+                color: Color(0xFFDC2626), // Dishub Red Accent
               ),
               currentAccountPicture: CircleAvatar(
-                backgroundColor: Colors.redAccent.shade400,
-                child: const Icon(Icons.security, color: Colors.white, size: 40),
+                backgroundColor: Colors.white,
+                child: Icon(Icons.security_rounded, color: Colors.red.shade700, size: 40),
               ),
               accountName: Text(
                 widget.officerName,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
-              accountEmail: const Text('Satuan Tugas Dishub / Satpol PP Palu'),
+              accountEmail: const Text('Satuan Tugas Dishub Palu', style: TextStyle(color: Colors.white70)),
             ),
             ListTile(
-              leading: const Icon(Icons.assignment_rounded, color: Colors.white70),
-              title: const Text('Tiket Masuk Aktif', style: TextStyle(color: Colors.white)),
+              leading: const Icon(Icons.assignment_rounded, color: Color(0xFFDC2626)),
+              title: const Text('Tiket Masuk Aktif', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 0);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.assignment_turned_in_rounded, color: Colors.white70),
-              title: const Text('Riwayat Penindakan Anda', style: TextStyle(color: Colors.white)),
+              leading: const Icon(Icons.assignment_turned_in_rounded, color: Color(0xFFDC2626)),
+              title: const Text('Riwayat Penindakan Anda', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 1);
               },
             ),
-            const Divider(color: Colors.white10),
+            Divider(color: Colors.grey.shade200),
             ListTile(
-              leading: const Icon(Icons.sensors_rounded, color: Colors.tealAccent),
+              leading: const Icon(Icons.sensors_rounded, color: Colors.teal),
               title: const Text(
                 'Monitoring IoT',
-                style: TextStyle(color: Colors.tealAccent, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
               ),
-              subtitle: const Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.white30, fontSize: 10)),
+              subtitle: Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.grey.shade500, fontSize: 10)),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -103,28 +104,39 @@ class _PetugasViewState extends State<PetugasView> {
         ),
       ),
       body: pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        backgroundColor: const Color(0xFF1E293B),
-        selectedItemColor: Colors.redAccent.shade200,
-        unselectedItemColor: Colors.white60,
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-        unselectedLabelStyle: const TextStyle(fontSize: 11),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.assignment_rounded),
-            label: 'Tiket Masuk',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.assignment_turned_in_rounded),
-            label: 'Penindakan',
-          ),
-        ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, -2),
+            )
+          ],
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          backgroundColor: Colors.white,
+          selectedItemColor: const Color(0xFFDC2626),
+          unselectedItemColor: Colors.grey.shade400,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+          unselectedLabelStyle: const TextStyle(fontSize: 11),
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.assignment_rounded),
+              label: 'Tiket Masuk',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.assignment_turned_in_rounded),
+              label: 'Penindakan',
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -135,11 +147,11 @@ class _PetugasViewState extends State<PetugasView> {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.assignment_turned_in_rounded, size: 64, color: Colors.white.withOpacity(0.1)),
+            Icon(Icons.assignment_turned_in_rounded, size: 64, color: Colors.grey.shade300),
             const SizedBox(height: 12),
             Text(
               'Belum ada tiket dalam kategori ini.',
-              style: TextStyle(color: Colors.white.withOpacity(0.5)),
+              style: TextStyle(color: Colors.grey.shade500),
             ),
           ],
         ),
@@ -152,14 +164,16 @@ class _PetugasViewState extends State<PetugasView> {
       itemBuilder: (context, index) {
         final ticket = tickets[index];
         Color statusColor;
-        if (ticket.status == 'Selesai') statusColor = Colors.blue;
-        else if (ticket.status == 'Diproses') statusColor = Colors.orange;
-        else statusColor = Colors.red;
+        if (ticket.status == 'Selesai') statusColor = Colors.blue.shade700;
+        else if (ticket.status == 'Diproses') statusColor = Colors.orange.shade700;
+        else statusColor = Colors.red.shade700;
 
         return Card(
-          color: const Color(0xFF1E293B),
+          color: Colors.white,
           margin: const EdgeInsets.only(bottom: 16),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+          elevation: 2,
+          shadowColor: Colors.black.withOpacity(0.02),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: Colors.grey.shade100)),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
@@ -175,13 +189,13 @@ class _PetugasViewState extends State<PetugasView> {
                         children: [
                           Text(
                             ticket.streetName,
-                            style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                            style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 16),
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 4),
                           Text(
                             'ID: ${ticket.id} • ${_formatDateTime(ticket.timestamp)}',
-                            style: const TextStyle(color: Colors.white54, fontSize: 11),
+                            style: const TextStyle(color: Color(0xFF64748B), fontSize: 11),
                           ),
                         ],
                       ),
@@ -218,23 +232,23 @@ class _PetugasViewState extends State<PetugasView> {
                         children: [
                           Text(
                             'Pelapor: ${ticket.reporterName}',
-                            style: const TextStyle(color: Colors.white70, fontSize: 12, fontWeight: FontWeight.bold),
+                            style: const TextStyle(color: Color(0xFF1E293B), fontSize: 12, fontWeight: FontWeight.bold),
                           ),
                           const SizedBox(height: 4),
                           Text(
                             ticket.description,
-                            style: const TextStyle(color: Colors.white60, fontSize: 12, height: 1.4),
+                            style: const TextStyle(color: Color(0xFF64748B), fontSize: 12, height: 1.4),
                             maxLines: 3,
                             overflow: TextOverflow.ellipsis,
                           ),
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              const Icon(Icons.gps_fixed, color: Colors.greenAccent, size: 12),
+                              const Icon(Icons.gps_fixed, color: Colors.green, size: 12),
                               const SizedBox(width: 4),
                               Text(
                                 '${ticket.latitude.toStringAsFixed(4)}, ${ticket.longitude.toStringAsFixed(4)}',
-                                style: const TextStyle(color: Colors.white30, fontSize: 10, fontFamily: 'monospace'),
+                                style: const TextStyle(color: Color(0xFF64748B), fontSize: 10, fontFamily: 'monospace'),
                               ),
                             ],
                           ),
@@ -249,9 +263,9 @@ class _PetugasViewState extends State<PetugasView> {
               if (ticket.status != 'Selesai') ...[
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-                  decoration: const BoxDecoration(
-                    color: Color(0xFF131C2E),
-                    borderRadius: BorderRadius.only(
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade50,
+                    borderRadius: const BorderRadius.only(
                       bottomLeft: Radius.circular(16),
                       bottomRight: Radius.circular(16),
                     ),
@@ -262,8 +276,8 @@ class _PetugasViewState extends State<PetugasView> {
                       if (ticket.status == 'Menunggu')
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.orangeAccent.shade200,
-                            foregroundColor: Colors.black,
+                            backgroundColor: Colors.orange.shade700,
+                            foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           ),
                           onPressed: () {
@@ -273,20 +287,23 @@ class _PetugasViewState extends State<PetugasView> {
                               officerName: widget.officerName,
                             );
                             ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(backgroundColor: Colors.orange, content: Text('Tiket diproses. Menuju ke lokasi!')),
+                              SnackBar(backgroundColor: Colors.orange.shade800, content: const Text('Tiket diproses. Menuju ke lokasi!')),
                             );
                           },
                           child: const Text('PROSES TIKET'),
                         ),
                       if (ticket.status == 'Diproses') ...[
-                        const Text(
-                          'Anda sedang memproses...',
-                          style: TextStyle(color: Colors.orangeAccent, fontSize: 12, fontStyle: FontStyle.italic),
+                        Expanded(
+                          child: Text(
+                            'Anda sedang memproses...',
+                            style: TextStyle(color: Colors.orange.shade800, fontSize: 12, fontStyle: FontStyle.italic, fontWeight: FontWeight.bold),
+                            overflow: TextOverflow.ellipsis,
+                          ),
                         ),
-                        const Spacer(),
+                        const SizedBox(width: 8),
                         ElevatedButton(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blueAccent,
+                            backgroundColor: Colors.blue.shade700,
                             foregroundColor: Colors.white,
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           ),
@@ -304,24 +321,30 @@ class _PetugasViewState extends State<PetugasView> {
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
-                  color: const Color(0xFF131C2E),
+                  decoration: BoxDecoration(
+                    color: Colors.grey.shade50,
+                    borderRadius: const BorderRadius.only(
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                    ),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Row(
                         children: [
-                          const Icon(Icons.check_circle_rounded, color: Colors.blueAccent, size: 16),
+                          Icon(Icons.check_circle_rounded, color: Colors.blue.shade700, size: 16),
                           const SizedBox(width: 6),
                           Text(
                             'Ditindak oleh: ${ticket.assignedOfficer ?? widget.officerName}',
-                            style: const TextStyle(color: Colors.blueAccent, fontWeight: FontWeight.bold, fontSize: 12),
+                            style: TextStyle(color: Colors.blue.shade700, fontWeight: FontWeight.bold, fontSize: 12),
                           ),
                         ],
                       ),
                       const SizedBox(height: 6),
                       Text(
                         'Catatan Tindak: "${ticket.officerNotes ?? 'Penertiban berhasil'}"',
-                        style: const TextStyle(color: Colors.white70, fontSize: 12, fontStyle: FontStyle.italic),
+                        style: const TextStyle(color: Color(0xFF64748B), fontSize: 12, fontStyle: FontStyle.italic),
                       ),
                       if (ticket.petugasEvidencePhoto != null) ...[
                         const SizedBox(height: 10),
@@ -372,25 +395,26 @@ class _PetugasViewState extends State<PetugasView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF1E293B),
+              backgroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              title: const Text('Bukti Tindakan Penertiban', style: TextStyle(color: Colors.white)),
+              title: const Text('Bukti Tindakan Penertiban', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    const Text('PILIH BUKTI FOTO TINDAKAN', style: TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+                    const Text('PILIH BUKTI FOTO TINDAKAN', style: TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 8),
                     Row(
                       children: [
                         Expanded(
                           child: ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0F172A),
-                              foregroundColor: Colors.white,
+                              backgroundColor: const Color(0xFFF1F3F9),
+                              foregroundColor: const Color(0xFF1E293B),
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                              elevation: 0,
                             ),
                             onPressed: () async {
                               try {
@@ -410,7 +434,7 @@ class _PetugasViewState extends State<PetugasView> {
                                 debugPrint('Error taking photo: $e');
                               }
                             },
-                            icon: const Icon(Icons.camera_alt_rounded, color: Colors.greenAccent, size: 16),
+                            icon: const Icon(Icons.camera_alt_rounded, color: Colors.green, size: 16),
                             label: const Text('Kamera', style: TextStyle(fontSize: 11)),
                           ),
                         ),
@@ -418,10 +442,11 @@ class _PetugasViewState extends State<PetugasView> {
                         Expanded(
                           child: ElevatedButton.icon(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF0F172A),
-                              foregroundColor: Colors.white,
+                              backgroundColor: const Color(0xFFF1F3F9),
+                              foregroundColor: const Color(0xFF1E293B),
                               padding: const EdgeInsets.symmetric(vertical: 10),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                              elevation: 0,
                             ),
                             onPressed: () async {
                               try {
@@ -441,7 +466,7 @@ class _PetugasViewState extends State<PetugasView> {
                                 debugPrint('Error selecting photo: $e');
                               }
                             },
-                            icon: const Icon(Icons.photo_library_rounded, color: Colors.blueAccent, size: 16),
+                            icon: const Icon(Icons.photo_library_rounded, color: Colors.blue, size: 16),
                             label: const Text('Galeri', style: TextStyle(fontSize: 11)),
                           ),
                         ),
@@ -454,9 +479,9 @@ class _PetugasViewState extends State<PetugasView> {
                       Container(
                         padding: const EdgeInsets.all(10),
                         decoration: BoxDecoration(
-                          color: const Color(0xFF0F172A),
+                          color: const Color(0xFFF1F3F9),
                           borderRadius: BorderRadius.circular(10),
-                          border: Border.all(color: Colors.greenAccent.withOpacity(0.3)),
+                          border: Border.all(color: Colors.green.withOpacity(0.3)),
                         ),
                         child: Row(
                           children: [
@@ -476,7 +501,7 @@ class _PetugasViewState extends State<PetugasView> {
                                 children: [
                                   const Text(
                                     'Foto Bukti Terpasang!',
-                                    style: TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold, fontSize: 11),
+                                    style: TextStyle(color: Colors.green, fontWeight: FontWeight.bold, fontSize: 11),
                                   ),
                                   const SizedBox(height: 2),
                                   GestureDetector(
@@ -499,7 +524,7 @@ class _PetugasViewState extends State<PetugasView> {
                       ),
                       const SizedBox(height: 12),
                     ] else ...[
-                      const Text('Atau pilih contoh tindakan cepat:', style: TextStyle(color: Colors.white38, fontSize: 9)),
+                      const Text('Atau pilih contoh tindakan cepat:', style: TextStyle(color: Color(0xFF64748B), fontSize: 9)),
                       const SizedBox(height: 6),
                       SizedBox(
                         height: 70,
@@ -522,7 +547,7 @@ class _PetugasViewState extends State<PetugasView> {
                                 decoration: BoxDecoration(
                                   borderRadius: BorderRadius.circular(8),
                                   border: Border.all(
-                                    color: isSelected ? Colors.blueAccent : Colors.white10,
+                                    color: isSelected ? Colors.blue : Colors.grey.shade200,
                                     width: isSelected ? 2.5 : 1,
                                   ),
                                 ),
@@ -554,17 +579,17 @@ class _PetugasViewState extends State<PetugasView> {
                     ],
 
                     // Resolution notes
-                    const Text('LAPORAN / CATATAN TINDAKAN', style: TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+                    const Text('LAPORAN / CATATAN TINDAKAN', style: TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 6),
                     TextFormField(
                       controller: notesController,
                       maxLines: 3,
-                      style: const TextStyle(color: Colors.white, fontSize: 13),
+                      style: const TextStyle(color: Color(0xFF1E293B), fontSize: 13),
                       decoration: InputDecoration(
                         filled: true,
-                        fillColor: const Color(0xFF0F172A),
+                        fillColor: const Color(0xFFF1F3F9),
                         hintText: 'Tuliskan tindakan yang telah diambil (misal: penilangan, gembok ban, jukir diarahkan, dll)...',
-                        hintStyle: const TextStyle(color: Colors.white24, fontSize: 12),
+                        hintStyle: const TextStyle(color: Colors.black26, fontSize: 12),
                         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
                       ),
                     ),
@@ -574,10 +599,10 @@ class _PetugasViewState extends State<PetugasView> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Batal', style: TextStyle(color: Colors.white54)),
+                  child: const Text('Batal', style: TextStyle(color: Color(0xFF64748B))),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
+                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blue.shade700, foregroundColor: Colors.white),
                   onPressed: () {
                     // Update state to Selesai
                     appState.updateReportStatus(

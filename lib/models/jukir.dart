@@ -5,6 +5,8 @@ class ParkingAttendant {
   final String assignedSpotId;
   final String photoUrl;
   final String qrCodeData;
+  final bool isVerified;
+  final String password;
 
   ParkingAttendant({
     required this.id,
@@ -13,6 +15,8 @@ class ParkingAttendant {
     required this.assignedSpotId,
     required this.photoUrl,
     required this.qrCodeData,
+    this.isVerified = true,
+    this.password = 'password',
   });
 
   ParkingAttendant copyWith({
@@ -22,6 +26,8 @@ class ParkingAttendant {
     String? assignedSpotId,
     String? photoUrl,
     String? qrCodeData,
+    bool? isVerified,
+    String? password,
   }) {
     return ParkingAttendant(
       id: id ?? this.id,
@@ -30,6 +36,8 @@ class ParkingAttendant {
       assignedSpotId: assignedSpotId ?? this.assignedSpotId,
       photoUrl: photoUrl ?? this.photoUrl,
       qrCodeData: qrCodeData ?? this.qrCodeData,
+      isVerified: isVerified ?? this.isVerified,
+      password: password ?? this.password,
     );
   }
 }

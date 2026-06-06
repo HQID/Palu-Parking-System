@@ -3,8 +3,8 @@ import 'package:provider/provider.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import '../state/app_state.dart';
-import '../models/parking_spot.dart';
 import '../models/jukir.dart';
+import '../models/parking_spot.dart';
 import '../models/report.dart';
 import 'iot_view.dart';
 import '../widgets/placeholder_image.dart';
@@ -26,6 +26,7 @@ class _AdminViewState extends State<AdminView> {
   @override
   Widget build(BuildContext context) {
     final appState = Provider.of<AppState>(context);
+    final theme = Theme.of(context);
 
     final List<Widget> pages = [
       _buildCommandCenter(context, appState),
@@ -35,12 +36,12 @@ class _AdminViewState extends State<AdminView> {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1E293B),
-        foregroundColor: Colors.white,
+        backgroundColor: theme.appBarTheme.backgroundColor,
+        foregroundColor: theme.appBarTheme.foregroundColor,
         title: const Text('Bapenda Command Center'),
-        elevation: 0,
+        elevation: 0.5,
         actions: [
           IconButton(
             icon: const Icon(Icons.logout_rounded, color: Colors.redAccent),
@@ -51,63 +52,63 @@ class _AdminViewState extends State<AdminView> {
         ],
       ),
       drawer: Drawer(
-        backgroundColor: const Color(0xFF0F172A),
+        backgroundColor: Colors.white,
         child: Column(
           children: [
             const UserAccountsDrawerHeader(
               decoration: BoxDecoration(
-                color: Color(0xFF1E293B),
+                color: Color(0xFF5A4FCF), // Purple Primary
               ),
               currentAccountPicture: CircleAvatar(
-                backgroundColor: Colors.blueAccent,
-                child: Icon(Icons.admin_panel_settings, color: Colors.white, size: 40),
+                backgroundColor: Colors.white,
+                child: Icon(Icons.admin_panel_settings_rounded, color: Color(0xFF5A4FCF), size: 40),
               ),
               accountName: Text(
                 'ADMIN BAPENDA',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
-              accountEmail: Text('admin.bapenda@palukota.go.id'),
+              accountEmail: Text('admin.bapenda@palukota.go.id', style: TextStyle(color: Colors.white70)),
             ),
             ListTile(
-              leading: const Icon(Icons.dashboard_rounded, color: Colors.white70),
-              title: const Text('Dashboard PAD & Laporan', style: TextStyle(color: Colors.white)),
+              leading: const Icon(Icons.dashboard_rounded, color: Color(0xFF5A4FCF)),
+              title: const Text('Dashboard PAD & Laporan', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 0);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.pin_drop_rounded, color: Colors.white70),
-              title: const Text('Kelola Titik Parkir', style: TextStyle(color: Colors.white)),
+              leading: const Icon(Icons.pin_drop_rounded, color: Color(0xFF5A4FCF)),
+              title: const Text('Kelola Titik Parkir', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 1);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.badge_rounded, color: Colors.white70),
-              title: const Text('Kelola Juru Parkir', style: TextStyle(color: Colors.white)),
+              leading: const Icon(Icons.badge_rounded, color: Color(0xFF5A4FCF)),
+              title: const Text('Kelola Juru Parkir', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 2);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.report_gmailerrorred_rounded, color: Colors.white70),
-              title: const Text('Monitoring Laporan Warga', style: TextStyle(color: Colors.white)),
+              leading: const Icon(Icons.report_gmailerrorred_rounded, color: Color(0xFF5A4FCF)),
+              title: const Text('Monitoring Laporan Warga', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 3);
               },
             ),
-            const Divider(color: Colors.white10),
+            Divider(color: Colors.grey.shade200),
             ListTile(
-              leading: const Icon(Icons.sensors_rounded, color: Colors.tealAccent),
+              leading: const Icon(Icons.sensors_rounded, color: Colors.teal),
               title: const Text(
                 'Monitoring IoT',
-                style: TextStyle(color: Colors.tealAccent, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
               ),
-              subtitle: const Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.white30, fontSize: 10)),
+              subtitle: Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.grey.shade500, fontSize: 10)),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -120,37 +121,48 @@ class _AdminViewState extends State<AdminView> {
         ),
       ),
       body: pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFF1E293B),
-        selectedItemColor: Colors.blueAccent.shade200,
-        unselectedItemColor: Colors.white60,
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-        unselectedLabelStyle: const TextStyle(fontSize: 11),
-        items: const [
-          BottomNavigationBarItem(
-            icon: Icon(Icons.dashboard_rounded),
-            label: 'Command Center',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.pin_drop_rounded),
-            label: 'Titik Parkir',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.badge_rounded),
-            label: 'Jukir',
-          ),
-          BottomNavigationBarItem(
-            icon: Icon(Icons.report_gmailerrorred_rounded),
-            label: 'Laporan',
-          ),
-        ],
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, -2),
+            )
+          ],
+        ),
+        child: BottomNavigationBar(
+          type: BottomNavigationBarType.fixed,
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          backgroundColor: Colors.white,
+          selectedItemColor: const Color(0xFF5A4FCF),
+          unselectedItemColor: Colors.grey.shade400,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+          unselectedLabelStyle: const TextStyle(fontSize: 11),
+          items: const [
+            BottomNavigationBarItem(
+              icon: Icon(Icons.dashboard_rounded),
+              label: 'Command Center',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.pin_drop_rounded),
+              label: 'Titik Parkir',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.badge_rounded),
+              label: 'Jukir',
+            ),
+            BottomNavigationBarItem(
+              icon: Icon(Icons.report_gmailerrorred_rounded),
+              label: 'Laporan',
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -170,16 +182,22 @@ class _AdminViewState extends State<AdminView> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF1E40AF), Color(0xFF1E293B)],
+                colors: [Color(0xFF5A4FCF), Color(0xFF8A7CFF)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.blueAccent.withOpacity(0.3)),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF5A4FCF).withOpacity(0.2),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                )
+              ],
             ),
             child: const Row(
               children: [
-                Icon(Icons.security, color: Colors.blueAccent, size: 36),
+                Icon(Icons.security_rounded, color: Colors.white, size: 36),
                 SizedBox(width: 12),
                 Expanded(
                   child: Column(
@@ -209,7 +227,7 @@ class _AdminViewState extends State<AdminView> {
                 child: _buildMetricCard(
                   title: 'TOTAL PAD (MOCK)',
                   value: 'Rp ${_formatCurrency(appState.totalPAD)}',
-                  color: Colors.greenAccent,
+                  color: Colors.green.shade700,
                   icon: Icons.monetization_on_rounded,
                 ),
               ),
@@ -218,7 +236,7 @@ class _AdminViewState extends State<AdminView> {
                 child: _buildMetricCard(
                   title: 'TRANSAKSI QRIS',
                   value: '${appState.totalTransactionsCount} Kali',
-                  color: Colors.blueAccent,
+                  color: const Color(0xFF5A4FCF),
                   icon: Icons.qr_code_rounded,
                 ),
               ),
@@ -231,7 +249,7 @@ class _AdminViewState extends State<AdminView> {
                 child: _buildMetricCard(
                   title: 'TITIK PARKIR RESMI',
                   value: '${appState.spots.length} Area',
-                  color: Colors.tealAccent,
+                  color: Colors.teal.shade700,
                   icon: Icons.local_parking_rounded,
                 ),
               ),
@@ -240,7 +258,7 @@ class _AdminViewState extends State<AdminView> {
                 child: _buildMetricCard(
                   title: 'TIKET PARLIR AKTIF',
                   value: '${appState.activeReportsCount} Kasus',
-                  color: Colors.redAccent,
+                  color: Colors.red.shade700,
                   icon: Icons.warning_rounded,
                 ),
               ),
@@ -251,16 +269,23 @@ class _AdminViewState extends State<AdminView> {
           // Live Charts Section
           const Text(
             'TREN PENERIMAAN PAD HARIAN (1 MINGGU TERAKHIR)',
-            style: TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.5),
+            style: TextStyle(color: Color(0xFF64748B), fontSize: 11, fontWeight: FontWeight.bold, letterSpacing: 1.5),
           ),
           const SizedBox(height: 12),
           Container(
             height: 220,
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E293B),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
+              border: Border.all(color: Colors.grey.shade100),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                )
+              ],
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -274,19 +299,19 @@ class _AdminViewState extends State<AdminView> {
                   children: [
                     Text(
                       e.value > 0 ? '${(e.value / 1000).toStringAsFixed(0)}k' : '0',
-                      style: const TextStyle(color: Colors.white70, fontSize: 9),
+                      style: const TextStyle(color: Color(0xFF64748B), fontSize: 9),
                     ),
                     const SizedBox(height: 6),
                     Container(
                       width: 24,
                       height: height,
-                      decoration: BoxDecoration(
+                      decoration: const BoxDecoration(
                         gradient: LinearGradient(
-                          colors: [Colors.blueAccent, Colors.tealAccent.shade400],
+                          colors: [Color(0xFF5A4FCF), Color(0xFF8A7CFF)],
                           begin: Alignment.topCenter,
                           end: Alignment.bottomCenter,
                         ),
-                        borderRadius: const BorderRadius.only(
+                        borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(6),
                           topRight: Radius.circular(6),
                         ),
@@ -295,7 +320,7 @@ class _AdminViewState extends State<AdminView> {
                     const SizedBox(height: 8),
                     Text(
                       e.key,
-                      style: const TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold),
+                      style: const TextStyle(color: Color(0xFF1E293B), fontSize: 10, fontWeight: FontWeight.bold),
                     ),
                   ],
                 );
@@ -311,9 +336,16 @@ class _AdminViewState extends State<AdminView> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: const Color(0xFF1E293B),
+        color: Colors.white,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: Colors.white.withOpacity(0.05)),
+        border: Border.all(color: Colors.grey.shade100),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withOpacity(0.01),
+            blurRadius: 6,
+            offset: const Offset(0, 4),
+          )
+        ],
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -324,7 +356,7 @@ class _AdminViewState extends State<AdminView> {
               Expanded(
                 child: Text(
                   title,
-                  style: const TextStyle(color: Colors.white60, fontSize: 10, fontWeight: FontWeight.bold),
+                  style: const TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.bold),
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                 ),
@@ -358,13 +390,13 @@ class _AdminViewState extends State<AdminView> {
             children: [
               Expanded(
                 child: TextFormField(
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Cari titik parkir...',
-                    hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
-                    prefixIcon: const Icon(Icons.search, color: Colors.white54),
+                    hintStyle: const TextStyle(color: Colors.black26, fontSize: 13),
+                    prefixIcon: const Icon(Icons.search, color: Colors.grey),
                     filled: true,
-                    fillColor: const Color(0xFF1E293B),
+                    fillColor: const Color(0xFFF1F3F9),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   ),
                   onChanged: (val) => setState(() => _spotSearch = val),
@@ -373,7 +405,7 @@ class _AdminViewState extends State<AdminView> {
               const SizedBox(width: 12),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
+                  backgroundColor: const Color(0xFF5A4FCF),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -402,21 +434,28 @@ class _AdminViewState extends State<AdminView> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E293B),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white.withOpacity(0.05)),
+                  border: Border.all(color: Colors.grey.shade100),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.01),
+                      blurRadius: 6,
+                      offset: const Offset(0, 3),
+                    )
+                  ],
                 ),
                 child: ListTile(
-                  title: Text(spot.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                  title: Text(spot.name, style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 14)),
                   subtitle: Text(
                     'Jukir: ${spot.jukirName} • Slots: ${spot.totalSlots} • Motor: Rp ${spot.tariffMotor.toInt()} / Mobil: Rp ${spot.tariffMobil.toInt()}',
-                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                    style: const TextStyle(color: Color(0xFF64748B), fontSize: 12),
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       IconButton(
-                        icon: const Icon(Icons.edit_rounded, color: Colors.blueAccent, size: 20),
+                        icon: const Icon(Icons.edit_rounded, color: Colors.blue, size: 20),
                         onPressed: () => _showSpotFormDialog(context, appState, spot: spot),
                       ),
                       IconButton(
@@ -442,9 +481,9 @@ class _AdminViewState extends State<AdminView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF1E293B),
+              backgroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              title: const Text('Ketuk Peta untuk Pilih Lokasi', style: TextStyle(color: Colors.white, fontSize: 16)),
+              title: const Text('Ketuk Peta untuk Pilih Lokasi', style: TextStyle(color: Color(0xFF1E293B), fontSize: 16, fontWeight: FontWeight.bold)),
               contentPadding: EdgeInsets.zero,
               content: SizedBox(
                 width: MediaQuery.of(context).size.width * 0.9,
@@ -490,10 +529,10 @@ class _AdminViewState extends State<AdminView> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context, null),
-                  child: const Text('Batal', style: TextStyle(color: Colors.white60)),
+                  child: const Text('Batal', style: TextStyle(color: Color(0xFF64748B))),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF5A4FCF)),
                   onPressed: () => Navigator.pop(context, selectedPoint),
                   child: const Text('Pilih Lokasi'),
                 ),
@@ -522,9 +561,9 @@ class _AdminViewState extends State<AdminView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF1E293B),
+              backgroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              title: Text(isEdit ? 'Edit Titik Parkir' : 'Tambah Titik Parkir', style: const TextStyle(color: Colors.white)),
+              title: Text(isEdit ? 'Edit Titik Parkir' : 'Tambah Titik Parkir', style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
               content: SingleChildScrollView(
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
@@ -543,35 +582,37 @@ class _AdminViewState extends State<AdminView> {
                     ),
                     const SizedBox(height: 12),
                     _buildFormTextField(label: 'Total Slot Kapasitas', controller: slotsController, isNumber: true),
-                    const SizedBox(height: 12),
-                    const Text('Petugas Jukir Terpilih', style: TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 4),
-                    Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFF0F172A),
-                        borderRadius: BorderRadius.circular(8),
-                      ),
-                      child: DropdownButtonHideUnderline(
-                        child: DropdownButton<String>(
-                          dropdownColor: const Color(0xFF1E293B),
-                          value: jukirId.isNotEmpty ? jukirId : null,
-                          style: const TextStyle(color: Colors.white, fontSize: 14),
-                          onChanged: (val) {
-                            if (val != null) {
-                              setDialogState(() {
-                                jukirId = val;
-                              });
-                            }
-                          },
-                          items: appState.jukirs.map((j) {
-                            return DropdownMenuItem(value: j.id, child: Text(j.name));
-                          }).toList(),
+                    if (isEdit) ...[
+                      const SizedBox(height: 12),
+                      const Text('Petugas Jukir Terpilih', style: TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.bold)),
+                      const SizedBox(height: 4),
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        decoration: BoxDecoration(
+                          color: const Color(0xFFF1F3F9),
+                          borderRadius: BorderRadius.circular(8),
+                        ),
+                        child: DropdownButtonHideUnderline(
+                          child: DropdownButton<String>(
+                            dropdownColor: Colors.white,
+                            value: jukirId.isNotEmpty ? jukirId : null,
+                            style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
+                            onChanged: (val) {
+                              if (val != null) {
+                                setDialogState(() {
+                                  jukirId = val;
+                                });
+                              }
+                            },
+                            items: appState.jukirs.map((j) {
+                              return DropdownMenuItem(value: j.id, child: Text(j.name));
+                            }).toList(),
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                     const SizedBox(height: 16),
-                    const Text('Koordinat Lokasi (Peta)', style: TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+                    const Text('Koordinat Lokasi (Peta)', style: TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 6),
                     Row(
                       children: [
@@ -579,19 +620,19 @@ class _AdminViewState extends State<AdminView> {
                           child: Container(
                             padding: const EdgeInsets.all(10),
                             decoration: BoxDecoration(
-                              color: const Color(0xFF0F172A),
+                              color: const Color(0xFFF1F3F9),
                               borderRadius: BorderRadius.circular(8),
                             ),
                             child: Text(
                               'Lat: ${latitude.toStringAsFixed(6)}\nLng: ${longitude.toStringAsFixed(6)}',
-                              style: const TextStyle(color: Colors.greenAccent, fontSize: 11, fontFamily: 'monospace'),
+                              style: const TextStyle(color: Colors.green, fontSize: 11, fontFamily: 'monospace', fontWeight: FontWeight.bold),
                             ),
                           ),
                         ),
                         const SizedBox(width: 8),
                         ElevatedButton.icon(
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: Colors.blueAccent,
+                            backgroundColor: const Color(0xFF5A4FCF),
                             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
                             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
                           ),
@@ -615,10 +656,10 @@ class _AdminViewState extends State<AdminView> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Batal', style: TextStyle(color: Colors.white60)),
+                  child: const Text('Batal', style: TextStyle(color: Color(0xFF64748B))),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF5A4FCF)),
                   onPressed: () {
                     final selectedJukir = appState.jukirs.firstWhere(
                       (j) => j.id == jukirId,
@@ -635,8 +676,8 @@ class _AdminViewState extends State<AdminView> {
                       tariffMobil: double.tryParse(mobilController.text) ?? 5000.0,
                       totalSlots: int.tryParse(slotsController.text) ?? 20,
                       occupiedSlots: spot?.occupiedSlots ?? 0,
-                      jukirId: selectedJukir.id,
-                      jukirName: selectedJukir.name,
+                      jukirId: isEdit ? selectedJukir.id : '',
+                      jukirName: isEdit ? selectedJukir.name : 'Belum Ada',
                     );
 
                     if (isEdit) {
@@ -661,18 +702,18 @@ class _AdminViewState extends State<AdminView> {
     return TextFormField(
       controller: controller,
       keyboardType: isNumber ? TextInputType.number : TextInputType.text,
-      style: const TextStyle(color: Colors.white, fontSize: 14),
+      style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
       decoration: InputDecoration(
         labelText: label,
-        labelStyle: const TextStyle(color: Colors.white54, fontSize: 12),
+        labelStyle: const TextStyle(color: Color(0xFF64748B), fontSize: 12),
         filled: true,
-        fillColor: const Color(0xFF0F172A),
+        fillColor: const Color(0xFFF1F3F9),
         border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: BorderSide.none),
       ),
     );
   }
 
-  // Page 3: Manage Jukirs CRUD
+  // Page 3: Manage Jukirs CRUD & verification dashboard
   Widget _buildKelolaJukir(BuildContext context, AppState appState) {
     final filteredJukirs = appState.jukirs.where((j) => j.name.toLowerCase().contains(_jukirSearch.toLowerCase()) || j.nik.contains(_jukirSearch)).toList();
 
@@ -685,13 +726,13 @@ class _AdminViewState extends State<AdminView> {
             children: [
               Expanded(
                 child: TextFormField(
-                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                  style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
                   decoration: InputDecoration(
                     hintText: 'Cari jukir...',
-                    hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
-                    prefixIcon: const Icon(Icons.search, color: Colors.white54),
+                    hintStyle: const TextStyle(color: Colors.black26, fontSize: 13),
+                    prefixIcon: const Icon(Icons.search, color: Colors.grey),
                     filled: true,
-                    fillColor: const Color(0xFF1E293B),
+                    fillColor: const Color(0xFFF1F3F9),
                     border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
                   ),
                   onChanged: (val) => setState(() => _jukirSearch = val),
@@ -700,7 +741,7 @@ class _AdminViewState extends State<AdminView> {
               const SizedBox(width: 12),
               ElevatedButton(
                 style: ElevatedButton.styleFrom(
-                  backgroundColor: Colors.blueAccent,
+                  backgroundColor: const Color(0xFF5A4FCF),
                   foregroundColor: Colors.white,
                   padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -729,27 +770,53 @@ class _AdminViewState extends State<AdminView> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF1E293B),
+                  color: Colors.white,
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.white.withOpacity(0.05)),
+                  border: Border.all(color: Colors.grey.shade100),
+                  boxShadow: [
+                    BoxShadow(
+                      color: Colors.black.withOpacity(0.01),
+                      blurRadius: 6,
+                      offset: const Offset(0, 3),
+                    )
+                  ],
                 ),
                 child: ListTile(
                   leading: PlaceholderAvatar(
                     name: jukir.name,
                     radius: 20,
                   ),
-                  title: Text(jukir.name, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14)),
+                  title: Text(jukir.name, style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 14)),
                   subtitle: Text(
-                    'NIK: ${jukir.nik} • QR: ${jukir.qrCodeData}',
-                    style: const TextStyle(color: Colors.white54, fontSize: 12),
+                    jukir.isVerified 
+                        ? 'NIK: ${jukir.nik} • QR: ${jukir.qrCodeData}'
+                        : 'NIK: ${jukir.nik} • [BELUM VERIFIKASI]',
+                    style: TextStyle(
+                      color: jukir.isVerified ? const Color(0xFF64748B) : Colors.orange.shade800, 
+                      fontSize: 11,
+                      fontWeight: jukir.isVerified ? FontWeight.normal : FontWeight.bold,
+                    ),
                   ),
                   trailing: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      IconButton(
-                        icon: const Icon(Icons.edit_rounded, color: Colors.blueAccent, size: 20),
-                        onPressed: () => _showJukirFormDialog(context, appState, jukir: jukir),
-                      ),
+                      if (!jukir.isVerified) ...[
+                        ElevatedButton(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: Colors.green,
+                            foregroundColor: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8)),
+                          ),
+                          onPressed: () => _showVerifyJukirDialog(context, appState, jukir),
+                          child: const Text('Verifikasi', style: TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                        ),
+                      ] else ...[
+                        IconButton(
+                          icon: const Icon(Icons.edit_rounded, color: Colors.blue, size: 20),
+                          onPressed: () => _showJukirFormDialog(context, appState, jukir: jukir),
+                        ),
+                      ],
                       IconButton(
                         icon: const Icon(Icons.delete_rounded, color: Colors.redAccent, size: 20),
                         onPressed: () => appState.deleteJukir(jukir.id),
@@ -765,6 +832,87 @@ class _AdminViewState extends State<AdminView> {
     );
   }
 
+  void _showVerifyJukirDialog(BuildContext context, AppState appState, ParkingAttendant jukir) {
+    String selectedSpotId = appState.spots.isNotEmpty ? appState.spots.first.id : '';
+    
+    showDialog(
+      context: context,
+      builder: (context) {
+        return StatefulBuilder(
+          builder: (context, setDialogState) {
+            return AlertDialog(
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+              title: const Text('Verifikasi Juru Parkir', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(
+                    'Tentukan lokasi penugasan resmi untuk jukir ${jukir.name} agar akun aktif dan QRIS Pembayaran E-Parking dapat digenerate.',
+                    style: const TextStyle(color: Color(0xFF64748B), fontSize: 13, height: 1.4),
+                  ),
+                  const SizedBox(height: 16),
+                  const Text('Pilih Lokasi Titik Parkir:', style: TextStyle(color: Color(0xFF64748B), fontSize: 11, fontWeight: FontWeight.bold)),
+                  const SizedBox(height: 6),
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    decoration: BoxDecoration(
+                      color: const Color(0xFFF1F3F9),
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                    child: DropdownButtonHideUnderline(
+                      child: DropdownButton<String>(
+                        dropdownColor: Colors.white,
+                        value: selectedSpotId.isNotEmpty ? selectedSpotId : null,
+                        style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
+                        onChanged: (val) {
+                          if (val != null) {
+                            setDialogState(() {
+                              selectedSpotId = val;
+                            });
+                          }
+                        },
+                        items: appState.spots.map((s) {
+                          return DropdownMenuItem(value: s.id, child: Text(s.streetName));
+                        }).toList(),
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              actions: [
+                TextButton(
+                  onPressed: () => Navigator.pop(context),
+                  child: const Text('Batal', style: TextStyle(color: Color(0xFF64748B))),
+                ),
+                ElevatedButton(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: Colors.green,
+                    foregroundColor: Colors.white,
+                  ),
+                  onPressed: () {
+                    if (selectedSpotId.isNotEmpty) {
+                      appState.verifyJukir(jukir.id, selectedSpotId);
+                      Navigator.pop(context);
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        SnackBar(
+                          backgroundColor: Colors.green,
+                          content: Text('Jukir ${jukir.name} berhasil diverifikasi di spot tersebut!'),
+                        ),
+                      );
+                    }
+                  },
+                  child: const Text('Verifikasi'),
+                ),
+              ],
+            );
+          },
+        );
+      },
+    );
+  }
+
   void _showJukirFormDialog(BuildContext context, AppState appState, {ParkingAttendant? jukir}) {
     final isEdit = jukir != null;
     final nameController = TextEditingController(text: jukir?.name ?? '');
@@ -777,9 +925,9 @@ class _AdminViewState extends State<AdminView> {
         return StatefulBuilder(
           builder: (context, setDialogState) {
             return AlertDialog(
-              backgroundColor: const Color(0xFF1E293B),
+              backgroundColor: Colors.white,
               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-              title: Text(isEdit ? 'Edit Juru Parkir' : 'Tambah Juru Parkir', style: const TextStyle(color: Colors.white)),
+              title: Text(isEdit ? 'Edit Juru Parkir' : 'Tambah Juru Parkir', style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
               content: Column(
                 mainAxisSize: MainAxisSize.min,
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -788,19 +936,19 @@ class _AdminViewState extends State<AdminView> {
                   const SizedBox(height: 12),
                   _buildFormTextField(label: 'NIK Dishub', controller: nikController, isNumber: true),
                   const SizedBox(height: 12),
-                  const Text('Lokasi Penugasan', style: TextStyle(color: Colors.white54, fontSize: 10, fontWeight: FontWeight.bold)),
+                  const Text('Lokasi Penugasan', style: TextStyle(color: Color(0xFF64748B), fontSize: 10, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 4),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF0F172A),
+                      color: const Color(0xFFF1F3F9),
                       borderRadius: BorderRadius.circular(8),
                     ),
                     child: DropdownButtonHideUnderline(
                       child: DropdownButton<String>(
-                        dropdownColor: const Color(0xFF1E293B),
+                        dropdownColor: Colors.white,
                         value: spotId.isNotEmpty ? spotId : null,
-                        style: const TextStyle(color: Colors.white, fontSize: 14),
+                        style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
                         onChanged: (val) {
                           if (val != null) {
                             setDialogState(() {
@@ -819,10 +967,10 @@ class _AdminViewState extends State<AdminView> {
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text('Batal', style: TextStyle(color: Colors.white60)),
+                  child: const Text('Batal', style: TextStyle(color: Color(0xFF64748B))),
                 ),
                 ElevatedButton(
-                  style: ElevatedButton.styleFrom(backgroundColor: Colors.blueAccent),
+                  style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF5A4FCF)),
                   onPressed: () {
                     final newJukir = ParkingAttendant(
                       id: jukir?.id ?? 'jk-${appState.jukirs.length + 1}',
@@ -831,6 +979,7 @@ class _AdminViewState extends State<AdminView> {
                       assignedSpotId: spotId,
                       photoUrl: jukir?.photoUrl ?? 'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=150',
                       qrCodeData: jukir?.qrCodeData ?? 'QRIS-PALUPARK-${jukir?.id ?? (appState.jukirs.length + 1)}',
+                      isVerified: jukir?.isVerified ?? true,
                     );
 
                     if (isEdit) {
@@ -857,7 +1006,7 @@ class _AdminViewState extends State<AdminView> {
 
     if (reports.isEmpty) {
       return const Center(
-        child: Text('Belum ada laporan dari warga.', style: TextStyle(color: Colors.white60)),
+        child: Text('Belum ada laporan dari warga.', style: TextStyle(color: Color(0xFF64748B))),
       );
     }
 
@@ -867,20 +1016,22 @@ class _AdminViewState extends State<AdminView> {
       itemBuilder: (context, index) {
         final report = reports[index];
         Color statusColor;
-        if (report.status == 'Selesai') statusColor = Colors.blue;
-        else if (report.status == 'Diproses') statusColor = Colors.orange;
-        else statusColor = Colors.red;
+        if (report.status == 'Selesai') statusColor = Colors.blue.shade700;
+        else if (report.status == 'Diproses') statusColor = Colors.orange.shade700;
+        else statusColor = Colors.red.shade700;
 
         return Card(
-          color: const Color(0xFF1E293B),
+          color: Colors.white,
           margin: const EdgeInsets.only(bottom: 12),
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+          elevation: 2,
+          shadowColor: Colors.black.withOpacity(0.01),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: Colors.grey.shade100)),
           child: ListTile(
             leading: PlaceholderImage.report(width: 48, height: 48, borderRadius: 8, filePath: report.photoUrl),
-            title: Text(report.streetName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold)),
+            title: Text(report.streetName, style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold)),
             subtitle: Text(
               report.description,
-              style: const TextStyle(color: Colors.white60, fontSize: 12),
+              style: const TextStyle(color: Color(0xFF64748B), fontSize: 12),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -908,12 +1059,12 @@ class _AdminViewState extends State<AdminView> {
       context: context,
       builder: (context) {
         Color statusColor;
-        if (report.status == 'Selesai') statusColor = Colors.blue;
-        else if (report.status == 'Diproses') statusColor = Colors.orange;
-        else statusColor = Colors.red;
+        if (report.status == 'Selesai') statusColor = Colors.blue.shade700;
+        else if (report.status == 'Diproses') statusColor = Colors.orange.shade700;
+        else statusColor = Colors.red.shade700;
 
         return AlertDialog(
-          backgroundColor: const Color(0xFF1E293B),
+          backgroundColor: Colors.white,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
           content: SingleChildScrollView(
             child: Column(
@@ -923,7 +1074,7 @@ class _AdminViewState extends State<AdminView> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    const Text('Detail Tiket Laporan', style: TextStyle(color: Colors.white60, fontSize: 12)),
+                    const Text('Detail Tiket Laporan', style: TextStyle(color: Color(0xFF64748B), fontSize: 12)),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
                       decoration: BoxDecoration(
@@ -936,8 +1087,8 @@ class _AdminViewState extends State<AdminView> {
                   ],
                 ),
                 const SizedBox(height: 8),
-                Text(report.streetName, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 18)),
-                const Divider(color: Colors.white12, height: 16),
+                Text(report.streetName, style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 18)),
+                const Divider(color: Color(0xFFE2E8F0), height: 16),
 
                 // Report Photo
                 ClipRRect(
@@ -947,24 +1098,24 @@ class _AdminViewState extends State<AdminView> {
                 const SizedBox(height: 12),
 
                 // Reporter details
-                const Text('PELAPOR:', style: TextStyle(color: Colors.white54, fontSize: 9, fontWeight: FontWeight.bold)),
-                Text(report.reporterName, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.bold)),
+                const Text('PELAPOR:', style: TextStyle(color: Color(0xFF64748B), fontSize: 9, fontWeight: FontWeight.bold)),
+                Text(report.reporterName, style: const TextStyle(color: Color(0xFF1E293B), fontSize: 13, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 8),
 
-                const Text('DESKRIPSI:', style: TextStyle(color: Colors.white54, fontSize: 9, fontWeight: FontWeight.bold)),
-                Text(report.description, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+                const Text('DESKRIPSI:', style: TextStyle(color: Color(0xFF64748B), fontSize: 9, fontWeight: FontWeight.bold)),
+                Text(report.description, style: const TextStyle(color: Color(0xFF64748B), fontSize: 13)),
                 const SizedBox(height: 8),
 
-                const Text('KOORDINAT GPS:', style: TextStyle(color: Colors.white54, fontSize: 9, fontWeight: FontWeight.bold)),
+                const Text('KOORDINAT GPS:', style: TextStyle(color: Color(0xFF64748B), fontSize: 9, fontWeight: FontWeight.bold)),
                 Text(
                   'Lat: ${report.latitude.toStringAsFixed(6)}, Lon: ${report.longitude.toStringAsFixed(6)}',
-                  style: const TextStyle(color: Colors.greenAccent, fontSize: 12, fontFamily: 'monospace'),
+                  style: const TextStyle(color: Colors.green, fontSize: 12, fontFamily: 'monospace', fontWeight: FontWeight.bold),
                 ),
                 
                 // Timeline evidence if complete
                 if (report.status == 'Selesai') ...[
-                  const Divider(color: Colors.white12, height: 24),
-                  const Text('BUKTI PENERTIBAN PETUGAS:', style: TextStyle(color: Colors.white54, fontSize: 9, fontWeight: FontWeight.bold)),
+                  const Divider(color: Color(0xFFE2E8F0), height: 24),
+                  const Text('BUKTI PENERTIBAN PETUGAS:', style: TextStyle(color: Color(0xFF64748B), fontSize: 9, fontWeight: FontWeight.bold)),
                   const SizedBox(height: 6),
                   if (report.petugasEvidencePhoto != null)
                     ClipRRect(
@@ -972,13 +1123,14 @@ class _AdminViewState extends State<AdminView> {
                       child: PlaceholderImage.evidence(width: double.infinity, height: 130, filePath: report.petugasEvidencePhoto),
                     ),
                   const SizedBox(height: 6),
-                  Text('Catatan: "${report.officerNotes ?? 'Selesai ditertibkan'}"', style: const TextStyle(color: Colors.white70, fontSize: 12, fontStyle: FontStyle.italic)),
+                  Text('Catatan: "${report.officerNotes ?? 'Selesai ditertibkan'}"', style: const TextStyle(color: Color(0xFF64748B), fontSize: 12, fontStyle: FontStyle.italic)),
                 ]
               ],
             ),
           ),
           actions: [
             ElevatedButton(
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF5A4FCF)),
               onPressed: () => Navigator.pop(context),
               child: const Text('Tutup'),
             )

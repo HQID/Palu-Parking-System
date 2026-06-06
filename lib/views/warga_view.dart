@@ -25,7 +25,6 @@ class _WargaViewState extends State<WargaView> {
   final _nameController = TextEditingController(text: 'Warga Palu Mandiri');
   final _descriptionController = TextEditingController();
   final _streetController = TextEditingController(text: 'Jl. Sam Ratulangi');
-  String _selectedPhotoUrl = 'https://images.unsplash.com/photo-1605281317010-fe5fed93f402?w=400';
   final ImagePicker _picker = ImagePicker();
   String? _pickedFilePath;
 
@@ -40,7 +39,6 @@ class _WargaViewState extends State<WargaView> {
       if (image != null) {
         setState(() {
           _pickedFilePath = image.path;
-          _selectedPhotoUrl = image.path;
         });
       }
     } catch (e) {
@@ -52,24 +50,7 @@ class _WargaViewState extends State<WargaView> {
   double _simulatedLat = -0.8912;
   double _simulatedLon = 119.8750;
 
-  final List<Map<String, String>> _mockPhotos = [
-    {
-      'url': 'https://images.unsplash.com/photo-1605281317010-fe5fed93f402?w=400',
-      'label': 'Mobil Parkir Liar di Trotoar',
-    },
-    {
-      'url': 'https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?w=400',
-      'label': 'Jukir Liar Tanpa Atribut Resmi',
-    },
-    {
-      'url': 'https://images.unsplash.com/photo-1558981806-ec527fa84c39?w=400',
-      'label': 'Motor Berlapis di Jalur Sepeda',
-    },
-    {
-      'url': 'https://images.unsplash.com/photo-1506015391300-4802dc74de2e?w=400',
-      'label': 'Mobil Parkir Menghalangi Halte Bus',
-    },
-  ];
+
 
   @override
   void dispose() {
@@ -82,6 +63,7 @@ class _WargaViewState extends State<WargaView> {
   @override
   Widget build(BuildContext context) {
     final appState = Provider.of<AppState>(context);
+    final theme = Theme.of(context);
 
     final List<Widget> pages = [
       _buildBeranda(context, appState),
@@ -91,77 +73,77 @@ class _WargaViewState extends State<WargaView> {
     ];
 
     return Scaffold(
-      backgroundColor: const Color(0xFF0F172A),
+      backgroundColor: theme.scaffoldBackgroundColor,
       appBar: AppBar(
-        backgroundColor: const Color(0xFF1E293B),
-        foregroundColor: Colors.white,
+        backgroundColor: theme.appBarTheme.backgroundColor,
+        foregroundColor: theme.appBarTheme.foregroundColor,
         title: Text(_getAppBarTitle()),
-        elevation: 0,
+        elevation: 0.5,
         actions: [
           IconButton(
-            icon: const Icon(Icons.notifications_rounded, color: Colors.tealAccent),
+            icon: Icon(Icons.notifications_rounded, color: theme.primaryColor),
             onPressed: () {},
           )
         ],
       ),
       drawer: Drawer(
-        backgroundColor: const Color(0xFF0F172A),
+        backgroundColor: Colors.white,
         child: Column(
           children: [
             UserAccountsDrawerHeader(
-              decoration: const BoxDecoration(
-                color: Color(0xFF1E293B),
+              decoration: BoxDecoration(
+                color: theme.primaryColor,
               ),
-              currentAccountPicture: CircleAvatar(
-                backgroundColor: Colors.tealAccent.shade400,
-                child: const Icon(Icons.person, color: Colors.black, size: 40),
+              currentAccountPicture: const CircleAvatar(
+                backgroundColor: Colors.white,
+                child: Icon(Icons.person, color: Color(0xFF5A4FCF), size: 40),
               ),
               accountName: Text(
                 _nameController.text,
-                style: const TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
-              accountEmail: const Text('warga.palu@smartcity.go.id'),
+              accountEmail: const Text('warga.palu@smartcity.go.id', style: TextStyle(color: Colors.white70)),
             ),
             ListTile(
-              leading: const Icon(Icons.home_rounded, color: Colors.white70),
-              title: const Text('Beranda', style: TextStyle(color: Colors.white)),
+              leading: Icon(Icons.home_rounded, color: theme.primaryColor),
+              title: const Text('Beranda', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 0);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.map_rounded, color: Colors.white70),
-              title: const Text('Peta GIS Lokasi Parkir', style: TextStyle(color: Colors.white)),
+              leading: Icon(Icons.map_rounded, color: theme.primaryColor),
+              title: const Text('Peta GIS Lokasi Parkir', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 1);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.report_problem_rounded, color: Colors.white70),
-              title: const Text('Lapor Parkir Liar', style: TextStyle(color: Colors.white)),
+              leading: Icon(Icons.report_problem_rounded, color: theme.primaryColor),
+              title: const Text('Lapor Parkir Liar', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 2);
               },
             ),
             ListTile(
-              leading: const Icon(Icons.history_rounded, color: Colors.white70),
-              title: const Text('Status Laporan Saya', style: TextStyle(color: Colors.white)),
+              leading: Icon(Icons.history_rounded, color: theme.primaryColor),
+              title: const Text('Status Laporan Saya', style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.w600)),
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 3);
               },
             ),
-            const Divider(color: Colors.white10),
+            Divider(color: Colors.grey.shade200),
             ListTile(
-              leading: const Icon(Icons.sensors_rounded, color: Colors.tealAccent),
+              leading: const Icon(Icons.sensors_rounded, color: Colors.teal),
               title: const Text(
                 'Monitoring IoT',
-                style: TextStyle(color: Colors.tealAccent, fontWeight: FontWeight.bold),
+                style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
               ),
-              subtitle: const Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.white30, fontSize: 10)),
+              subtitle: Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.grey.shade500, fontSize: 10)),
               onTap: () {
                 Navigator.pop(context);
                 Navigator.push(
@@ -171,10 +153,10 @@ class _WargaViewState extends State<WargaView> {
               },
             ),
             const Spacer(),
-            const Divider(color: Colors.white10),
+            Divider(color: Colors.grey.shade200),
             ListTile(
               leading: const Icon(Icons.logout_rounded, color: Colors.redAccent),
-              title: const Text('Keluar / Ganti Role', style: TextStyle(color: Colors.white)),
+              title: const Text('Keluar / Ganti Role', style: TextStyle(color: Colors.redAccent, fontWeight: FontWeight.bold)),
               onTap: () {
                 Navigator.pop(context); // Close drawer
                 Navigator.pop(context); // Go back to login
@@ -185,19 +167,29 @@ class _WargaViewState extends State<WargaView> {
         ),
       ),
       body: pages[_currentIndex],
-      bottomNavigationBar: BottomNavigationBar(
-        currentIndex: _currentIndex,
-        onTap: (index) {
-          setState(() {
-            _currentIndex = index;
-          });
-        },
-        type: BottomNavigationBarType.fixed,
-        backgroundColor: const Color(0xFF1E293B),
-        selectedItemColor: Colors.tealAccent.shade400,
-        unselectedItemColor: Colors.white60,
-        selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
-        unselectedLabelStyle: const TextStyle(fontSize: 11),
+      bottomNavigationBar: Container(
+        decoration: BoxDecoration(
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.05),
+              blurRadius: 10,
+              offset: const Offset(0, -2),
+            ),
+          ],
+        ),
+        child: BottomNavigationBar(
+          currentIndex: _currentIndex,
+          onTap: (index) {
+            setState(() {
+              _currentIndex = index;
+            });
+          },
+          type: BottomNavigationBarType.fixed,
+          backgroundColor: Colors.white,
+          selectedItemColor: theme.primaryColor,
+          unselectedItemColor: Colors.grey.shade400,
+          selectedLabelStyle: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12),
+          unselectedLabelStyle: const TextStyle(fontSize: 11),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(Icons.home_rounded),
@@ -217,8 +209,9 @@ class _WargaViewState extends State<WargaView> {
           ),
         ],
       ),
-    );
-  }
+    ),
+  );
+}
 
   String _getAppBarTitle() {
     switch (_currentIndex) {
@@ -249,33 +242,39 @@ class _WargaViewState extends State<WargaView> {
           Container(
             padding: const EdgeInsets.all(20),
             decoration: BoxDecoration(
-              gradient: LinearGradient(
-                colors: [Colors.teal.shade800, const Color(0xFF1E293B)],
+              gradient: const LinearGradient(
+                colors: [Color(0xFF5A4FCF), Color(0xFF8A7CFF)],
                 begin: Alignment.topLeft,
                 end: Alignment.bottomRight,
               ),
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.tealAccent.withOpacity(0.2)),
+              boxShadow: [
+                BoxShadow(
+                  color: const Color(0xFF5A4FCF).withOpacity(0.25),
+                  blurRadius: 12,
+                  offset: const Offset(0, 6),
+                )
+              ],
             ),
-            child: Row(
+            child: const Row(
               children: [
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'Halo Warga Palu!',
-                        style: TextStyle(color: Colors.tealAccent, fontSize: 14, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: Colors.white70, fontSize: 13, fontWeight: FontWeight.bold, letterSpacing: 0.5),
                       ),
-                      const SizedBox(height: 6),
-                      const Text(
+                      SizedBox(height: 6),
+                      Text(
                         'Bantu Bapenda & Dishub Palu Berantas Parkir Liar!',
-                        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold),
+                        style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.bold, height: 1.25),
                       ),
-                      const SizedBox(height: 8),
-                      const Text(
+                      SizedBox(height: 8),
+                      Text(
                         'Laporkan jukir liar atau parkir liar seketika lewat menu Lapor. Pendapatan retribusi yang transparan membantu membangun Kota Palu.',
-                        style: TextStyle(color: Colors.white70, fontSize: 12, height: 1.4),
+                        style: TextStyle(color: Colors.white70, fontSize: 11.5, height: 1.4),
                       ),
                     ],
                   ),
@@ -288,7 +287,7 @@ class _WargaViewState extends State<WargaView> {
           // Action Options Grid
           const Text(
             'LAYANAN UTAMA',
-            style: TextStyle(color: Colors.white60, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.5),
+            style: TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.bold, fontSize: 11.5, letterSpacing: 1.5),
           ),
           const SizedBox(height: 12),
           Row(
@@ -298,7 +297,7 @@ class _WargaViewState extends State<WargaView> {
                   icon: Icons.map_rounded,
                   title: 'Cari Parkir Resmi',
                   description: 'Temukan spot parkir berizin di peta GIS Palu.',
-                  color: Colors.tealAccent,
+                  color: const Color(0xFF5A4FCF),
                   onTap: () => setState(() => _currentIndex = 1),
                 ),
               ),
@@ -319,15 +318,22 @@ class _WargaViewState extends State<WargaView> {
           // User Statistics Card
           const Text(
             'STATISTIK LAPORAN ANDA',
-            style: TextStyle(color: Colors.white60, fontWeight: FontWeight.bold, fontSize: 12, letterSpacing: 1.5),
+            style: TextStyle(color: Color(0xFF64748B), fontWeight: FontWeight.bold, fontSize: 11.5, letterSpacing: 1.5),
           ),
           const SizedBox(height: 12),
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E293B),
+              color: Colors.white,
               borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white.withOpacity(0.05)),
+              border: Border.all(color: Colors.grey.shade100),
+              boxShadow: [
+                BoxShadow(
+                  color: Colors.black.withOpacity(0.02),
+                  blurRadius: 8,
+                  offset: const Offset(0, 4),
+                )
+              ],
             ),
             child: Row(
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -335,21 +341,21 @@ class _WargaViewState extends State<WargaView> {
                 _buildStatColumn(
                   count: '${activeReports.length}',
                   label: 'Total Laporan',
-                  color: Colors.white,
+                  color: const Color(0xFF1E293B),
                 ),
-                Container(width: 1, height: 40, color: Colors.white10),
+                Container(width: 1, height: 40, color: Colors.grey.shade200),
                 _buildStatColumn(
                   count: '${activeReports.where((r) => r.status == 'Menunggu').length}',
                   label: 'Menunggu',
                   color: Colors.redAccent,
                 ),
-                Container(width: 1, height: 40, color: Colors.white10),
+                Container(width: 1, height: 40, color: Colors.grey.shade200),
                 _buildStatColumn(
                   count: '${activeReports.where((r) => r.status == 'Diproses').length}',
                   label: 'Diproses',
                   color: Colors.orangeAccent,
                 ),
-                Container(width: 1, height: 40, color: Colors.white10),
+                Container(width: 1, height: 40, color: Colors.grey.shade200),
                 _buildStatColumn(
                   count: '$resolvedReports',
                   label: 'Selesai',
@@ -364,25 +370,26 @@ class _WargaViewState extends State<WargaView> {
           Container(
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
-              color: const Color(0xFF1E293B).withOpacity(0.5),
+              color: const Color(0xFF5A4FCF).withOpacity(0.05),
               borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: const Color(0xFF5A4FCF).withOpacity(0.1)),
             ),
-            child: Row(
+            child: const Row(
               children: [
-                const Icon(Icons.info_outline_rounded, color: Colors.tealAccent, size: 28),
-                const SizedBox(width: 12),
+                Icon(Icons.info_outline_rounded, color: Color(0xFF5A4FCF), size: 28),
+                SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      const Text(
+                      Text(
                         'E-Parking QRIS Mengamankan PAD',
-                        style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                        style: TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 13),
                       ),
-                      const SizedBox(height: 4),
-                      const Text(
+                      SizedBox(height: 4),
+                      Text(
                         'Setiap kali Anda membayar parkir secara digital via QRIS ke jukir resmi, dana langsung masuk ke kas daerah (PAD) Palu secara transparan 100%, menghindarkan kebocoran pungli.',
-                        style: TextStyle(color: Colors.white60, fontSize: 11, height: 1.4),
+                        style: TextStyle(color: Color(0xFF64748B), fontSize: 11, height: 1.4),
                       ),
                     ],
                   ),
@@ -408,9 +415,16 @@ class _WargaViewState extends State<WargaView> {
         constraints: const BoxConstraints(minHeight: 145),
         padding: const EdgeInsets.all(16),
         decoration: BoxDecoration(
-          color: const Color(0xFF1E293B),
+          color: Colors.white,
           borderRadius: BorderRadius.circular(16),
-          border: Border.all(color: Colors.white.withOpacity(0.05)),
+          border: Border.all(color: Colors.grey.shade100),
+          boxShadow: [
+            BoxShadow(
+              color: Colors.black.withOpacity(0.02),
+              blurRadius: 8,
+              offset: const Offset(0, 4),
+            )
+          ],
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -426,12 +440,12 @@ class _WargaViewState extends State<WargaView> {
             const SizedBox(height: 12),
             Text(
               title,
-              style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 14),
+              style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 14),
             ),
             const SizedBox(height: 4),
             Text(
               description,
-              style: const TextStyle(color: Colors.white60, fontSize: 10, height: 1.3),
+              style: const TextStyle(color: Color(0xFF64748B), fontSize: 10, height: 1.3),
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
             ),
@@ -608,26 +622,26 @@ class _WargaViewState extends State<WargaView> {
             Container(
               padding: const EdgeInsets.all(12),
               decoration: BoxDecoration(
-                color: Colors.redAccent.withOpacity(0.1),
-                border: Border.all(color: Colors.redAccent.withOpacity(0.3)),
+                color: Colors.red.shade50,
+                border: Border.all(color: Colors.red.shade200),
                 borderRadius: BorderRadius.circular(12),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.report_problem_rounded, color: Colors.redAccent, size: 24),
+                  Icon(Icons.report_problem_rounded, color: Colors.red.shade700, size: 24),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        const Text(
+                        Text(
                           'Pelaporan Berbasis Geotagging GPS',
-                          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 13),
+                          style: TextStyle(color: Colors.red.shade900, fontWeight: FontWeight.bold, fontSize: 13),
                         ),
                         const SizedBox(height: 2),
-                        const Text(
+                        Text(
                           'Sistem otomatis melampirkan lokasi koordinat GPS Palu saat laporan diajukan guna mempermudah Satpol PP/Dishub menindak langsung.',
-                          style: TextStyle(color: Colors.white70, fontSize: 11, height: 1.3),
+                          style: TextStyle(color: Colors.red.shade800, fontSize: 11, height: 1.3),
                         ),
                       ],
                     ),
@@ -638,15 +652,15 @@ class _WargaViewState extends State<WargaView> {
             const SizedBox(height: 20),
 
             // Reporter Name (Dummy prefilled)
-            const Text('NAMA PELAPOR', style: TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.bold)),
+            const Text('NAMA PELAPOR', style: TextStyle(color: Color(0xFF64748B), fontSize: 11, fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
             TextFormField(
               controller: _nameController,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: const Color(0xFF1E293B),
-                prefixIcon: const Icon(Icons.person, color: Colors.white54),
+                fillColor: const Color(0xFFF1F3F9),
+                prefixIcon: const Icon(Icons.person, color: Color(0xFF64748B)),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
               ),
               validator: (val) => val == null || val.isEmpty ? 'Nama tidak boleh kosong' : null,
@@ -654,33 +668,16 @@ class _WargaViewState extends State<WargaView> {
             const SizedBox(height: 16),
 
             // Street Location selection
-            const Text('LOKASI JALAN (KOTA PALU)', style: TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.bold)),
+            const Text('LOKASI JALAN (KOTA PALU)', style: TextStyle(color: Color(0xFF64748B), fontSize: 11, fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
-            Row(
-              children: [
-                Expanded(
-                  child: TextFormField(
-                    controller: _streetController,
-                    style: const TextStyle(color: Colors.white, fontSize: 14),
-                    decoration: InputDecoration(
-                      filled: true,
-                      fillColor: const Color(0xFF1E293B),
-                      prefixIcon: const Icon(Icons.location_on_rounded, color: Colors.redAccent, size: 20),
-                      hintText: 'Nama Jalan / Area',
-                      hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
-                    ),
-                    validator: (val) => val == null || val.isEmpty ? 'Lokasi jalan tidak boleh kosong' : null,
-                  ),
-                ),
-                const SizedBox(width: 8),
-                ElevatedButton.icon(
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: Colors.blueAccent,
-                    foregroundColor: Colors.white,
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
-                    shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
-                  ),
+            TextFormField(
+              controller: _streetController,
+              style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: const Color(0xFFF1F3F9),
+                prefixIcon: const Icon(Icons.location_on_rounded, color: Colors.redAccent, size: 20),
+                suffixIcon: TextButton.icon(
                   onPressed: () async {
                     final Map<String, dynamic>? result = await _showWargaMapPicker(
                       context, 
@@ -699,10 +696,14 @@ class _WargaViewState extends State<WargaView> {
                       });
                     }
                   },
-                  icon: const Icon(Icons.map_rounded, size: 16),
-                  label: const Text('Buka Peta', style: TextStyle(fontSize: 12)),
+                  icon: const Icon(Icons.map_rounded, size: 16, color: Color(0xFF5A4FCF)),
+                  label: const Text('Peta', style: TextStyle(color: Color(0xFF5A4FCF), fontWeight: FontWeight.bold, fontSize: 12)),
                 ),
-              ],
+                hintText: 'Nama Jalan / Area',
+                hintStyle: const TextStyle(color: Colors.black38, fontSize: 13),
+                border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
+              ),
+              validator: (val) => val == null || val.isEmpty ? 'Lokasi jalan tidak boleh kosong' : null,
             ),
             const SizedBox(height: 8),
 
@@ -710,16 +711,19 @@ class _WargaViewState extends State<WargaView> {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: const Color(0xFF131C2E),
+                color: const Color(0xFFF1F3F9),
                 borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.black.withOpacity(0.05)),
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.gps_fixed_rounded, color: Colors.greenAccent, size: 16),
+                  const Icon(Icons.gps_fixed_rounded, color: Colors.green, size: 16),
                   const SizedBox(width: 8),
-                  Text(
-                    'GPS Geotagged: Lat: ${_simulatedLat.toStringAsFixed(6)}, Lon: ${_simulatedLon.toStringAsFixed(6)} (Palu City)',
-                    style: const TextStyle(color: Colors.white70, fontSize: 10, fontFamily: 'monospace'),
+                  Expanded(
+                    child: Text(
+                      'GPS Geotagged: Lat: ${_simulatedLat.toStringAsFixed(6)}, Lon: ${_simulatedLon.toStringAsFixed(6)} (Palu City)',
+                      style: const TextStyle(color: Color(0xFF1E293B), fontSize: 10, fontFamily: 'monospace'),
+                    ),
                   ),
                 ],
               ),
@@ -727,49 +731,51 @@ class _WargaViewState extends State<WargaView> {
             const SizedBox(height: 16),
 
             // Select simulated photo
-            const Text('BUKTI FOTO PELANGGARAN', style: TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.bold)),
+            const Text('BUKTI FOTO PELANGGARAN', style: TextStyle(color: Color(0xFF64748B), fontSize: 11, fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Row(
               children: [
                 Expanded(
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E293B),
-                      foregroundColor: Colors.white,
+                      backgroundColor: const Color(0xFFF1F3F9),
+                      foregroundColor: const Color(0xFF1E293B),
+                      elevation: 0,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     onPressed: () => _pickImage(ImageSource.camera),
                     icon: const Icon(Icons.camera_alt_rounded, color: Colors.redAccent),
-                    label: const Text('Kamera', style: TextStyle(fontSize: 12)),
+                    label: const Text('Kamera', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                   ),
                 ),
                 const SizedBox(width: 12),
                 Expanded(
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF1E293B),
-                      foregroundColor: Colors.white,
+                      backgroundColor: const Color(0xFFF1F3F9),
+                      foregroundColor: const Color(0xFF1E293B),
+                      elevation: 0,
                       padding: const EdgeInsets.symmetric(vertical: 12),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
                     ),
                     onPressed: () => _pickImage(ImageSource.gallery),
                     icon: const Icon(Icons.photo_library_rounded, color: Colors.blueAccent),
-                    label: const Text('Galeri', style: TextStyle(fontSize: 12)),
+                    label: const Text('Galeri', style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600)),
                   ),
                 ),
               ],
             ),
             const SizedBox(height: 12),
 
-            // Picked Photo Preview or Simulation selection
+            // Picked Photo Preview or simulation placeholder
             if (_pickedFilePath != null) ...[
               Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(
-                  color: const Color(0xFF131C2E),
+                  color: const Color(0xFFF8FAFC),
                   borderRadius: BorderRadius.circular(12),
-                  border: Border.all(color: Colors.greenAccent.withOpacity(0.3)),
+                  border: Border.all(color: Colors.green.withOpacity(0.3)),
                 ),
                 child: Row(
                   children: [
@@ -787,21 +793,20 @@ class _WargaViewState extends State<WargaView> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          const Text(
+                          Text(
                             'Foto Berhasil Dipilih!',
-                            style: TextStyle(color: Colors.greenAccent, fontWeight: FontWeight.bold, fontSize: 13),
+                            style: TextStyle(color: Colors.green.shade800, fontWeight: FontWeight.bold, fontSize: 13),
                           ),
                           const SizedBox(height: 2),
                           const Text(
                             'Foto ini akan dikirim sebagai bukti laporan Anda.',
-                            style: TextStyle(color: Colors.white70, fontSize: 11),
+                            style: TextStyle(color: Color(0xFF64748B), fontSize: 11),
                           ),
                           const SizedBox(height: 4),
                           GestureDetector(
                             onTap: () {
                               setState(() {
                                 _pickedFilePath = null;
-                                _selectedPhotoUrl = _mockPhotos[0]['url']!;
                               });
                             },
                             child: const Text(
@@ -817,77 +822,41 @@ class _WargaViewState extends State<WargaView> {
               ),
               const SizedBox(height: 16),
             ] else ...[
-              const Text('Atau pilih contoh simulasi foto:', style: TextStyle(color: Colors.white30, fontSize: 11)),
-              const SizedBox(height: 6),
-              SizedBox(
-                height: 100,
-                child: ListView.builder(
-                  scrollDirection: Axis.horizontal,
-                  itemCount: _mockPhotos.length,
-                  itemBuilder: (context, index) {
-                    final photo = _mockPhotos[index];
-                    final isSelected = _selectedPhotoUrl == photo['url'] && _pickedFilePath == null;
-                    return GestureDetector(
-                      onTap: () {
-                        setState(() {
-                          _selectedPhotoUrl = photo['url']!;
-                          _pickedFilePath = null;
-                        });
-                      },
-                      child: Container(
-                        width: 100,
-                        margin: const EdgeInsets.only(right: 12),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: isSelected ? Colors.redAccent : Colors.white10,
-                            width: isSelected ? 3 : 1,
-                          ),
-                        ),
-                        child: ClipRRect(
-                          borderRadius: BorderRadius.circular(6),
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              PlaceholderImage.report(width: 100, height: 100),
-                              Container(
-                                decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(6),
-                                  color: Colors.black.withOpacity(0.3),
-                                ),
-                                alignment: Alignment.bottomCenter,
-                                padding: const EdgeInsets.all(4),
-                                child: Text(
-                                  photo['label']!,
-                                  textAlign: TextAlign.center,
-                                  style: const TextStyle(color: Colors.white, fontSize: 8, fontWeight: FontWeight.bold),
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                ),
-                              ),
-                            ],
-                          ),
-                        ),
+              Container(
+                padding: const EdgeInsets.all(16),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFF8FAFC),
+                  borderRadius: BorderRadius.circular(12),
+                  border: Border.all(color: Colors.grey.shade200),
+                ),
+                child: const Row(
+                  children: [
+                    Icon(Icons.image_not_supported_outlined, color: Colors.grey, size: 24),
+                    SizedBox(width: 12),
+                    Expanded(
+                      child: Text(
+                        'Belum ada bukti foto yang dipilih.',
+                        style: TextStyle(color: Color(0xFF64748B), fontSize: 12),
                       ),
-                    );
-                  },
+                    ),
+                  ],
                 ),
               ),
               const SizedBox(height: 16),
             ],
 
             // Violation details
-            const Text('DESKRIPSI / KETERANGAN LAPORAN', style: TextStyle(color: Colors.white60, fontSize: 11, fontWeight: FontWeight.bold)),
+            const Text('DESKRIPSI / KETERANGAN LAPORAN', style: TextStyle(color: Color(0xFF64748B), fontSize: 11, fontWeight: FontWeight.bold)),
             const SizedBox(height: 6),
             TextFormField(
               controller: _descriptionController,
               maxLines: 4,
-              style: const TextStyle(color: Colors.white, fontSize: 14),
+              style: const TextStyle(color: Color(0xFF1E293B), fontSize: 14),
               decoration: InputDecoration(
                 filled: true,
-                fillColor: const Color(0xFF1E293B),
+                fillColor: const Color(0xFFF1F3F9),
                 hintText: 'Tuliskan rincian kejadian pelanggaran, plat nomor kendaraan (jika ada), atau keluhan Anda...',
-                hintStyle: const TextStyle(color: Colors.white30, fontSize: 13),
+                hintStyle: const TextStyle(color: Colors.black26, fontSize: 13),
                 border: OutlineInputBorder(borderRadius: BorderRadius.circular(12), borderSide: BorderSide.none),
               ),
               validator: (val) => val == null || val.isEmpty ? 'Deskripsi tidak boleh kosong' : null,
@@ -907,7 +876,7 @@ class _WargaViewState extends State<WargaView> {
                   appState.addReport(
                     reporterName: _nameController.text,
                     description: _descriptionController.text,
-                    photoUrl: _selectedPhotoUrl,
+                    photoUrl: _pickedFilePath ?? 'https://images.unsplash.com/photo-1605281317010-fe5fed93f402?w=400',
                     streetName: _streetController.text,
                     latitude: _simulatedLat,
                     longitude: _simulatedLon,
@@ -931,7 +900,6 @@ class _WargaViewState extends State<WargaView> {
                   _descriptionController.clear();
                   setState(() {
                     _pickedFilePath = null;
-                    _selectedPhotoUrl = _mockPhotos[0]['url']!;
                     _streetController.text = 'Jl. Sam Ratulangi';
                     _simulatedLat = -0.8912;
                     _simulatedLon = 119.8750;
@@ -961,7 +929,7 @@ class _WargaViewState extends State<WargaView> {
       return const Center(
         child: Text(
           'Belum ada laporan yang dikirim.',
-          style: TextStyle(color: Colors.white60),
+          style: TextStyle(color: Color(0xFF64748B)),
         ),
       );
     }
@@ -974,9 +942,16 @@ class _WargaViewState extends State<WargaView> {
         return Container(
           margin: const EdgeInsets.only(bottom: 16),
           decoration: BoxDecoration(
-            color: const Color(0xFF1E293B),
+            color: Colors.white,
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: Colors.white.withOpacity(0.05)),
+            border: Border.all(color: Colors.grey.shade100),
+            boxShadow: [
+              BoxShadow(
+                color: Colors.black.withOpacity(0.02),
+                blurRadius: 8,
+                offset: const Offset(0, 4),
+              )
+            ],
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -992,12 +967,12 @@ class _WargaViewState extends State<WargaView> {
                       children: [
                         Text(
                           report.streetName,
-                          style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 16),
+                          style: const TextStyle(color: Color(0xFF1E293B), fontWeight: FontWeight.bold, fontSize: 16),
                         ),
                         const SizedBox(height: 4),
                         Text(
                           'ID: ${report.id} • ${_formatDateTime(report.timestamp)}',
-                          style: const TextStyle(color: Colors.white54, fontSize: 11),
+                          style: const TextStyle(color: Color(0xFF64748B), fontSize: 11),
                         ),
                       ],
                     ),
@@ -1019,7 +994,7 @@ class _WargaViewState extends State<WargaView> {
                       padding: const EdgeInsets.only(right: 16, bottom: 16),
                       child: Text(
                         report.description,
-                        style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.4),
+                        style: const TextStyle(color: Color(0xFF475569), fontSize: 13, height: 1.4),
                         maxLines: 4,
                         overflow: TextOverflow.ellipsis,
                       ),
@@ -1033,7 +1008,13 @@ class _WargaViewState extends State<WargaView> {
                 Container(
                   width: double.infinity,
                   padding: const EdgeInsets.all(16),
-                  color: const Color(0xFF131C2E),
+                  decoration: const BoxDecoration(
+                    color: Color(0xFFF8FAFC),
+                    borderRadius: BorderRadius.only(
+                      bottomLeft: Radius.circular(16),
+                      bottomRight: Radius.circular(16),
+                    ),
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
@@ -1041,14 +1022,14 @@ class _WargaViewState extends State<WargaView> {
                         children: [
                           Icon(
                             report.status == 'Selesai' ? Icons.check_circle_rounded : Icons.cached_rounded,
-                            color: report.status == 'Selesai' ? Colors.blue : Colors.orange,
+                            color: report.status == 'Selesai' ? Colors.blue.shade700 : Colors.orange.shade700,
                             size: 18,
                           ),
                           const SizedBox(width: 8),
                           Text(
                             report.status == 'Selesai' ? 'Tindakan Selesai Penertiban' : 'Petugas Sedang Menuju Lokasi',
                             style: TextStyle(
-                              color: report.status == 'Selesai' ? Colors.blue : Colors.orange,
+                              color: report.status == 'Selesai' ? Colors.blue.shade700 : Colors.orange.shade800,
                               fontWeight: FontWeight.bold,
                               fontSize: 12,
                             ),
@@ -1058,17 +1039,17 @@ class _WargaViewState extends State<WargaView> {
                       const SizedBox(height: 6),
                       Text(
                         'Petugas Ditugaskan: ${report.assignedOfficer ?? 'Petugas Dishub'}',
-                        style: const TextStyle(color: Colors.white60, fontSize: 11),
+                        style: const TextStyle(color: Color(0xFF64748B), fontSize: 11),
                       ),
                       if (report.status == 'Selesai' && report.officerNotes != null) ...[
                         const SizedBox(height: 8),
                         Text(
                           'Catatan Petugas: "${report.officerNotes}"',
-                          style: const TextStyle(color: Colors.white70, fontSize: 12, fontStyle: FontStyle.italic),
+                          style: const TextStyle(color: Color(0xFF475569), fontSize: 12, fontStyle: FontStyle.italic),
                         ),
                         if (report.petugasEvidencePhoto != null) ...[
                           const SizedBox(height: 12),
-                          const Text('Bukti Foto Penertiban:', style: TextStyle(color: Colors.white54, fontSize: 10)),
+                          const Text('Bukti Foto Penertiban:', style: TextStyle(color: Color(0xFF64748B), fontSize: 10)),
                           const SizedBox(height: 6),
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),

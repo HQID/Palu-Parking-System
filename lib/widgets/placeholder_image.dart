@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 
 /// Replaces all NetworkImage / Image.network calls with offline icon-based placeholders
 /// or renders a local file if the user captured it from the camera/gallery.
-
 class PlaceholderImage extends StatelessWidget {
   final double width;
   final double height;
@@ -13,15 +12,15 @@ class PlaceholderImage extends StatelessWidget {
   final double iconSize;
   final double borderRadius;
   final String? label;
-  final String? filePath; // Local file path from camera/gallery
+  final String? filePath; // Local file path from camera/gallery or network image URL
 
   const PlaceholderImage({
     super.key,
     this.width = 100,
     this.height = 100,
     this.icon = Icons.image_rounded,
-    this.backgroundColor = const Color(0xFF1E293B),
-    this.iconColor = Colors.white38,
+    this.backgroundColor = const Color(0xFFF1F3F9),
+    this.iconColor = Colors.grey,
     this.iconSize = 32,
     this.borderRadius = 8,
     this.label,
@@ -39,8 +38,8 @@ class PlaceholderImage extends StatelessWidget {
       width: width,
       height: height,
       icon: Icons.report_problem_rounded,
-      backgroundColor: const Color(0xFF2D1B1B),
-      iconColor: Colors.redAccent,
+      backgroundColor: const Color(0xFFFEE2E2), // Light red background
+      iconColor: Colors.red.shade700,
       borderRadius: borderRadius,
       filePath: filePath,
     );
@@ -57,8 +56,8 @@ class PlaceholderImage extends StatelessWidget {
       width: width,
       height: height,
       icon: Icons.verified_user_rounded,
-      backgroundColor: const Color(0xFF1B2D1B),
-      iconColor: Colors.greenAccent,
+      backgroundColor: const Color(0xFFD1FAE5), // Light green background
+      iconColor: Colors.green.shade700,
       borderRadius: borderRadius,
       filePath: filePath,
     );
@@ -70,8 +69,8 @@ class PlaceholderImage extends StatelessWidget {
       width: size,
       height: size,
       icon: Icons.person_rounded,
-      backgroundColor: const Color(0xFF1E293B),
-      iconColor: Colors.orangeAccent,
+      backgroundColor: const Color(0xFFF1F3F9),
+      iconColor: Colors.orange.shade700,
       iconSize: size * 0.5,
       borderRadius: size,
     );
@@ -81,6 +80,21 @@ class PlaceholderImage extends StatelessWidget {
   Widget build(BuildContext context) {
     if (filePath != null && filePath!.isNotEmpty) {
       try {
+        // Check if the file path is a network URL
+        if (filePath!.startsWith('http://') || filePath!.startsWith('https://')) {
+          return ClipRRect(
+            borderRadius: BorderRadius.circular(borderRadius),
+            child: Image.network(
+              filePath!,
+              width: width,
+              height: height,
+              fit: BoxFit.cover,
+              errorBuilder: (c, e, s) => _buildPlaceholder(),
+            ),
+          );
+        }
+
+        // Otherwise treat as local file path
         final file = File(filePath!);
         if (file.existsSync()) {
           return ClipRRect(
@@ -108,7 +122,7 @@ class PlaceholderImage extends StatelessWidget {
       decoration: BoxDecoration(
         color: backgroundColor,
         borderRadius: BorderRadius.circular(borderRadius),
-        border: Border.all(color: Colors.white10),
+        border: Border.all(color: Colors.grey.shade100),
       ),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
