@@ -1,3 +1,5 @@
+import 'dart:io';
+import 'dart:convert';
 import 'package:flutter/material.dart';
 import '../models/parking_spot.dart';
 import '../models/report.dart';
@@ -5,6 +7,10 @@ import '../models/transaction.dart';
 import '../models/jukir.dart';
 
 class AppState extends ChangeNotifier {
+  AppState() {
+    initIotServer();
+  }
+
   // Registered Warga accounts
   final List<Map<String, String>> _registeredWarga = [
     {
@@ -620,5 +626,165 @@ class AppState extends ChangeNotifier {
       data[dateKey] = daySum;
     }
     return data;
+  }
+
+  // ==========================================
+  // IoT Real-Time Server Configuration
+  // ==========================================
+  HttpServer? _iotServer;
+  bool _isIotServerRunning = false;
+  String _iotServerIp = '127.0.0.1';
+  final List<Map<String, dynamic>> _iotLogs = [];
+
+  bool get isIotServerRunning => _isIotServerRunning;
+  String get iotServerIp => _iotServerIp;
+  List<Map<String, dynamic>> get iotLogs => _iotLogs;
+
+  // Initialize server when AppState is instantiated
+  void initIotServer() async {
+    await detectLocalIp();
+    startIoTServer();
+  }
+
+  Future<void> detectLocalIp() async {
+    try {
+      for (var interface in await NetworkInterface.list()) {
+        for (var addr in interface.addresses) {
+          if (addr.type == InternetAddressType.IPv4 && !addr.isLoopback) {
+            _iotServerIp = addr.address;
+            return;
+          }
+        }
+      }
+    } catch (e) {
+      _iotServerIp = '127.0.0.1';
+    }
+  }
+
+  void startIoTServer() async {
+    if (_isIotServerRunning) return;
+    try {
+      _iotServer = await HttpServer.bind(InternetAddress.anyIPv4, 8080);
+      _isIotServerRunning = true;
+      notifyListeners();
+
+      _iotServer!.listen((HttpRequest request) {
+        final path = request.uri.path;
+        final params = request.uri.queryParameters;
+        final spotId = params['spotId'] ?? 'spot-1';
+
+        if (path == '/entry') {
+          final spotIndex = _spots.indexWhere((s) => s.id == spotId);
+          if (spotIndex != -1) {
+            final spot = _spots[spotIndex];
+            if (spot.occupiedSlots < spot.totalSlots) {
+              final newOccupied = spot.occupiedSlots + 1;
+              _spots[spotIndex] = spot.copyWith(occupiedSlots: newOccupied);
+              _iotLogs.insert(0, {
+                'timestamp': DateTime.now(),
+                'event': 'MASUK (Entry)',
+                'spotName': spot.name,
+                'details': 'Slot terisi: $newOccupied/${spot.totalSlots}',
+                'status': 'Sukses',
+              });
+              notifyListeners();
+            } else {
+              _iotLogs.insert(0, {
+                'timestamp': DateTime.now(),
+                'event': 'MASUK (Entry)',
+                'spotName': spot.name,
+                'details':
+                    'Gagal: Lahan Parkir Penuh (${spot.occupiedSlots}/${spot.totalSlots})',
+                'status': 'Penuh',
+              });
+              notifyListeners();
+            }
+          }
+          request.response
+            ..statusCode = HttpStatus.ok
+            ..headers.contentType = ContentType.json
+            ..write(
+              jsonEncode({
+                'status': 'success',
+                'event': 'entry',
+                'spotId': spotId,
+              }),
+            );
+        } else if (path == '/exit') {
+          final spotIndex = _spots.indexWhere((s) => s.id == spotId);
+          if (spotIndex != -1) {
+            final spot = _spots[spotIndex];
+            if (spot.occupiedSlots > 0) {
+              final newOccupied = spot.occupiedSlots - 1;
+              _spots[spotIndex] = spot.copyWith(occupiedSlots: newOccupied);
+              _iotLogs.insert(0, {
+                'timestamp': DateTime.now(),
+                'event': 'KELUAR (Exit)',
+                'spotName': spot.name,
+                'details': 'Slot terisi: $newOccupied/${spot.totalSlots}',
+                'status': 'Sukses',
+              });
+              notifyListeners();
+            } else {
+              _iotLogs.insert(0, {
+                'timestamp': DateTime.now(),
+                'event': 'KELUAR (Exit)',
+                'spotName': spot.name,
+                'details': 'Gagal: Slot kosong (0/${spot.totalSlots})',
+                'status': 'Kosong',
+              });
+              notifyListeners();
+            }
+          }
+          request.response
+            ..statusCode = HttpStatus.ok
+            ..headers.contentType = ContentType.json
+            ..write(
+              jsonEncode({
+                'status': 'success',
+                'event': 'exit',
+                'spotId': spotId,
+              }),
+            );
+        } else {
+          request.response
+            ..statusCode = HttpStatus.notFound
+            ..headers.contentType = ContentType.json
+            ..write(jsonEncode({'error': 'Not Found'}));
+        }
+        request.response.close();
+      });
+    } catch (e) {
+      _isIotServerRunning = false;
+      _iotLogs.insert(0, {
+        'timestamp': DateTime.now(),
+        'event': 'SERVER ERROR',
+        'spotName': '-',
+        'details': 'Gagal menjalankan server: $e',
+        'status': 'Error',
+      });
+      notifyListeners();
+    }
+  }
+
+  void stopIoTServer() async {
+    if (_iotServer != null) {
+      await _iotServer!.close(force: true);
+      _iotServer = null;
+      _isIotServerRunning = false;
+      _iotLogs.insert(0, {
+        'timestamp': DateTime.now(),
+        'event': 'SERVER STOPPED',
+        'spotName': '-',
+        'details': 'Server IoT dinonaktifkan secara manual',
+        'status': 'Offline',
+      });
+      notifyListeners();
+    }
+  }
+
+  void clearIotLogs() {
+    _iotLogs.clear();
+    notifyListeners();
   }
 }

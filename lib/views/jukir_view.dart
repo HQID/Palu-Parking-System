@@ -3,7 +3,6 @@ import 'package:provider/provider.dart';
 import '../state/app_state.dart';
 import '../models/jukir.dart';
 import '../models/parking_spot.dart';
-import 'iot_view.dart';
 import '../widgets/placeholder_image.dart';
 
 class JukirView extends StatefulWidget {
@@ -132,22 +131,6 @@ class _JukirViewState extends State<JukirView> {
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 2);
-              },
-            ),
-            Divider(color: Colors.grey.shade200),
-            ListTile(
-              leading: const Icon(Icons.sensors_rounded, color: Colors.teal),
-              title: const Text(
-                'Monitoring IoT',
-                style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.grey.shade500, fontSize: 10)),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const IoTView()),
-                );
               },
             ),
           ],

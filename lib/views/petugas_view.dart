@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:image_picker/image_picker.dart';
 import '../state/app_state.dart';
 import '../models/report.dart';
-import 'iot_view.dart';
 import '../widgets/placeholder_image.dart';
 
 class PetugasView extends StatefulWidget {
@@ -82,22 +81,6 @@ class _PetugasViewState extends State<PetugasView> {
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 1);
-              },
-            ),
-            Divider(color: Colors.grey.shade200),
-            ListTile(
-              leading: const Icon(Icons.sensors_rounded, color: Colors.teal),
-              title: const Text(
-                'Monitoring IoT',
-                style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.grey.shade500, fontSize: 10)),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const IoTView()),
-                );
               },
             ),
           ],

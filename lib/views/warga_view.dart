@@ -7,7 +7,6 @@ import 'package:latlong2/latlong.dart';
 import '../models/parking_spot.dart';
 import '../state/app_state.dart';
 import '../widgets/palu_map_widget.dart';
-import 'iot_view.dart';
 import '../widgets/placeholder_image.dart';
 
 class WargaView extends StatefulWidget {
@@ -134,22 +133,6 @@ class _WargaViewState extends State<WargaView> {
               onTap: () {
                 Navigator.pop(context);
                 setState(() => _currentIndex = 3);
-              },
-            ),
-            Divider(color: Colors.grey.shade200),
-            ListTile(
-              leading: const Icon(Icons.sensors_rounded, color: Colors.teal),
-              title: const Text(
-                'Monitoring IoT',
-                style: TextStyle(color: Colors.teal, fontWeight: FontWeight.bold),
-              ),
-              subtitle: Text('Status: Tahap Pengembangan', style: TextStyle(color: Colors.grey.shade500, fontSize: 10)),
-              onTap: () {
-                Navigator.pop(context);
-                Navigator.push(
-                  context,
-                  MaterialPageRoute(builder: (context) => const IoTView()),
-                );
               },
             ),
             const Spacer(),
